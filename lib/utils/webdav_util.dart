@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' as flutter;
@@ -12,8 +11,8 @@ import 'package:moodiary/pages/home/diary/diary_logic.dart';
 import 'package:moodiary/persistence/isar.dart';
 import 'package:moodiary/persistence/pref.dart';
 import 'package:moodiary/persistence/secure_storage.dart';
+import 'package:moodiary/platform/file/webdav_local_io.dart';
 import 'package:moodiary/utils/aes_util.dart';
-import 'package:moodiary/utils/file_util.dart';
 import 'package:moodiary/utils/log_util.dart';
 import 'package:webdav_client/webdav_client.dart' as webdav;
 
@@ -175,9 +174,7 @@ class WebDavUtil {
     // 删除文件的通用方法
     Future<void> deleteFiles(List<String> names, String folder) async {
       final tasks = names
-          .map(
-            (name) => FileUtil.deleteFile(FileUtil.getRealPath(folder, name)),
-          )
+          .map((name) => deleteLocalMedia(folder, name))
           .toList();
       await Future.wait(tasks);
     }
@@ -455,7 +452,6 @@ class WebDavUtil {
     final existingFiles = await _client!.readDir(resourcePath);
 
     for (var fileName in fileNames) {
-      final filePath = FileUtil.getRealPath(type, fileName);
       fileName = type == 'thumbnail'
           ? 'thumbnail-${fileName.substring(6, 42)}.jpeg'
           : fileName;
@@ -464,7 +460,7 @@ class WebDavUtil {
         continue;
       }
       try {
-        final fileBytes = await File(filePath).readAsBytes();
+        final fileBytes = await readLocalMediaBytes(type, fileName);
         _client!.setHeaders({
           'accept-charset': 'utf-8',
           'Content-Type': 'application/octet-stream',
@@ -589,12 +585,14 @@ class WebDavUtil {
       final serverFilePath = type == 'thumbnail'
           ? '$resourcePath/thumbnail-${fileName.substring(6, 42)}.jpeg'
           : '$resourcePath/$fileName';
-      final localFilePath = FileUtil.getRealPath(type, fileName);
 
       try {
         final fileBytes = await _client!.read(serverFilePath);
-        final file = File(localFilePath);
-        await file.writeAsBytes(fileBytes);
+        await writeLocalMediaBytes(
+          type,
+          fileName,
+          fileBytes is Uint8List ? fileBytes : Uint8List.fromList(fileBytes),
+        );
         localFileNames.add(fileName);
         logger.d('$type file downloaded: $fileName');
       } catch (e) {
