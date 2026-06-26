@@ -6,6 +6,8 @@
 /// 条件 import 入口: `isar_io.dart`
 library;
 
+import 'dart:async';
+
 import 'package:moodiary/common/models/isar/category.dart';
 import 'package:moodiary/common/models/isar/diary.dart';
 import 'package:moodiary/common/models/isar/font.dart';
@@ -22,6 +24,15 @@ class NativeIsarStore implements IsarStore {
   Future<void> close() async {
     // IsarUtil 静态方法无显式 close;复用 clearIsar 清空(若需要)
     // 这里保持空实现;调用方可在 dispose 时调用
+  }
+
+  @override
+  Stream<List<Diary>> watchAllDiaries() {
+    // Isar 的 watchLazy 只在写入时通知,不带载荷;为业务方方便
+    // 每次都查一次最新全量作为快照.
+    return IsarUtil.instance.diarys.watchLazy().asyncMap((_) {
+      return IsarUtil.getAllDiariesSorted();
+    });
   }
 
   @override

@@ -21,6 +21,11 @@ abstract class IsarStore {
   Future<void> init();
   Future<void> close();
 
+  // ---- 变更通知(P1.3 新增) ----
+  // 业务方订阅这个 Stream 可在 Diary 增/改/删/清空时收到全量快照,
+  // 用于驱动三栏 UI 的 ListPanel 重建.
+  Stream<List<Diary>> watchAllDiaries();
+
   // ---- Diary CRUD ----
   Future<List<Diary>> getAllDiaries();
   Future<List<Diary>> getAllDiariesSorted();

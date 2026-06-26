@@ -66,6 +66,13 @@ class WebIsarStore implements IsarStore {
   }
 
   @override
+  Stream<List<Diary>> watchAllDiaries() {
+    // 复用 P0 阶段已建的 _diaryChanges broadcast 流.
+    // 每次 insert/update/delete/clear 都会 add 一次最新全量.
+    return _diaryChanges.stream;
+  }
+
+  @override
   Future<void> close() async {
     await _diaryBox.close();
     await _categoryBox.close();
