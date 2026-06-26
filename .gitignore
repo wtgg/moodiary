@@ -47,3 +47,34 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+# === Moodiary Web 端开发补充 ===
+# Web 构建产物
+build/web/
+build/web.wasm
+build/web.canvaskit/
+build/web.service_worker.js
+
+# Rust 输出
+rust/target/
+rust_builder/target/
+
+# 个人配置(开发期间可能误生成)
+.env
+.env.local
+*.local
+
+# Python 工具脚本输出
+tools/__pycache__/
+tools/*.pyc
+tools/.venv/
+
+# 项目内下载的开发工具(Flutter/Dart/Pub Cache 等)
+.tools/
+
+# Trae/mimocode/reasonix 等沙箱工具与计划目录
+.mimocode/
+.reasonix/
+
+# 个人测试文件
+test.txt
+.kunsdd/

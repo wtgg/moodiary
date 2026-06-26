@@ -189,21 +189,29 @@ Diary deserializeDiary(IsarReader reader) {
   {
     final value = IsarCore.readLong(reader, 6);
     if (value == -9223372036854775808) {
-      object.time =
-          DateTime.fromMillisecondsSinceEpoch(0, isUtc: true).toLocal();
+      object.time = DateTime.fromMillisecondsSinceEpoch(
+        0,
+        isUtc: true,
+      ).toLocal();
     } else {
-      object.time =
-          DateTime.fromMicrosecondsSinceEpoch(value, isUtc: true).toLocal();
+      object.time = DateTime.fromMicrosecondsSinceEpoch(
+        value,
+        isUtc: true,
+      ).toLocal();
     }
   }
   {
     final value = IsarCore.readLong(reader, 7);
     if (value == -9223372036854775808) {
-      object.lastModified =
-          DateTime.fromMillisecondsSinceEpoch(0, isUtc: true).toLocal();
+      object.lastModified = DateTime.fromMillisecondsSinceEpoch(
+        0,
+        isUtc: true,
+      ).toLocal();
     } else {
-      object.lastModified =
-          DateTime.fromMicrosecondsSinceEpoch(value, isUtc: true).toLocal();
+      object.lastModified = DateTime.fromMicrosecondsSinceEpoch(
+        value,
+        isUtc: true,
+      ).toLocal();
     }
   }
   object.show = IsarCore.readBool(reader, 8);

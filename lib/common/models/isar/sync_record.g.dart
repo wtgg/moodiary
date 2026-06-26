@@ -59,11 +59,15 @@ SyncRecord deserializeSyncRecord(IsarReader reader) {
   {
     final value = IsarCore.readLong(reader, 4);
     if (value == -9223372036854775808) {
-      object.time =
-          DateTime.fromMillisecondsSinceEpoch(0, isUtc: true).toLocal();
+      object.time = DateTime.fromMillisecondsSinceEpoch(
+        0,
+        isUtc: true,
+      ).toLocal();
     } else {
-      object.time =
-          DateTime.fromMicrosecondsSinceEpoch(value, isUtc: true).toLocal();
+      object.time = DateTime.fromMicrosecondsSinceEpoch(
+        value,
+        isUtc: true,
+      ).toLocal();
     }
   }
   {
