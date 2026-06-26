@@ -4,6 +4,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:moodiary/components/web/detail_panel.dart';
 import 'package:moodiary/components/web/list_panel.dart';
 import 'package:moodiary/components/web/side_navigation.dart';
 import 'package:moodiary/components/web/web_top_bar.dart';
@@ -22,7 +23,7 @@ class WebHomePage extends StatelessWidget {
           // 中栏:日记列表 (默认 320px, P4.2 后续可做成拖拽调整)
           SizedBox(width: 320, child: ListPanel()),
           // 右栏:详情面板 (剩余宽度)
-          const Expanded(child: Center(child: Text('选择一个日记查看详情'))),
+          const Expanded(child: DetailPanel()),
         ],
       ),
     );
