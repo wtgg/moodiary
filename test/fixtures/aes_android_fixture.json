@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "comment": "字节对齐 Android 端 ring::pbkdf2 + ring::aead::AES_256_GCM",
+  "cases": [
+    {
+      "name": "short_zh",
+      "salt": "user-uuid-12345",
+      "userKey": "moodiary-2024",
+      "plaintext": "今天的天气真好",
+      "derivedKeyHex": "dab8d97b759980d6248bb5775c404966f695d6b0ced98f5855fa002bf46b736a",
+      "encryptedDataHex": "7cd8a2d9fad60965d221c6a459fa1896202bb790569d596de9e0f244bb48988fe808cb21f886b82fd797c39085cc62799a"
+    },
+    {
+      "name": "long_mixed",
+      "salt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "userKey": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plaintext": "Mixed test: 中英文 + 1234567890 + !@#$%^&*() + emoji 🎉",
+      "derivedKeyHex": "b127f3627e03747df43cd60e89b39021b30f98c3b5c011a05035ee75f760e64c",
+      "encryptedDataHex": "081dad986e335a11c7ab1b85d7672a5e3610fcfb5dbabd8213e9c76c6ec1764ca84d05bc07d2f25a5feb67711a102d6b38115f0ce31124373bd8c19b48d78499b6f9a379494ce91924a7eaf40506e2eb66bc31f7752334eb"
+    },
+    {
+      "name": "boundary_short",
+      "salt": "x",
+      "userKey": "y",
+      "plaintext": "A",
+      "derivedKeyHex": "751ac61b7511fb4f3469ac501a9bbc173eb4fa52c22a7c4cd28107a0513005ca",
+      "encryptedDataHex": "53d0c0526d4920d77554fe32c2e9c6e58353856da7f59f6209bf4acf7c"
+    }
+  ]
+}
