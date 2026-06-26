@@ -244,8 +244,9 @@ class MediaUtil {
 
   //异步获取图片颜色
   static Future<int> getColorScheme(ImageProvider imageProvider) async {
-    final color =
-        (await ColorScheme.fromImageProvider(provider: imageProvider)).primary;
+    final color = (await ColorScheme.fromImageProvider(
+      provider: imageProvider,
+    )).primary;
     return ((color.a * 255).toInt() << 24) |
         ((color.r * 255).toInt() << 16) |
         ((color.g * 255).toInt() << 8) |
@@ -340,10 +341,12 @@ class MediaUtil {
       /// 计算新的宽高
       /// 对于横图，高度为 size，宽度按比例缩放
       /// 对于竖图，宽度为 size，高度按比例缩放
-      final width =
-          imageAspect < 1.0 ? imageSize : (imageSize * imageAspect).ceil();
-      final height =
-          imageAspect >= 1.0 ? imageSize : (imageSize / imageAspect).ceil();
+      final width = imageAspect < 1.0
+          ? imageSize
+          : (imageSize * imageAspect).ceil();
+      final height = imageAspect >= 1.0
+          ? imageSize
+          : (imageSize / imageAspect).ceil();
       newImage = await ImageCompress.containWithOptions(
         filePath: oldPath,
         targetHeight: height,
@@ -385,10 +388,12 @@ class MediaUtil {
     /// 计算新的宽高
     /// 对于横图，宽度为 size，高度按比例缩放
     /// 对于竖图，高度为 size，宽度按比例缩放
-    final width =
-        imageAspect < 1.0 ? imageSize : (imageSize * imageAspect).ceil();
-    final height =
-        imageAspect >= 1.0 ? imageSize : (imageSize / imageAspect).ceil();
+    final width = imageAspect < 1.0
+        ? imageSize
+        : (imageSize * imageAspect).ceil();
+    final height = imageAspect >= 1.0
+        ? imageSize
+        : (imageSize / imageAspect).ceil();
     final newImage = await FlutterImageCompress.compressWithFile(
       imagePath,
       minHeight: height,
@@ -466,8 +471,8 @@ class MediaUtil {
       );
     });
     // 返回按日期排序的分组数据
-    final sortedEntries =
-        groupedMap.entries.toList()..sort((a, b) => b.key.compareTo(a.key));
+    final sortedEntries = groupedMap.entries.toList()
+      ..sort((a, b) => b.key.compareTo(a.key));
     return Map.fromEntries(sortedEntries);
   }
 
@@ -493,8 +498,8 @@ class MediaUtil {
       );
     });
     // 返回按日期排序的分组数据
-    final sortedEntries =
-        groupedMap.entries.toList()..sort((a, b) => b.key.compareTo(a.key));
+    final sortedEntries = groupedMap.entries.toList()
+      ..sort((a, b) => b.key.compareTo(a.key));
     return Map.fromEntries(sortedEntries);
   }
 
@@ -519,8 +524,8 @@ class MediaUtil {
       );
     });
     // 返回按日期排序的分组数据
-    final sortedEntries =
-        groupedMap.entries.toList()..sort((a, b) => b.key.compareTo(a.key));
+    final sortedEntries = groupedMap.entries.toList()
+      ..sort((a, b) => b.key.compareTo(a.key));
     return Map.fromEntries(sortedEntries);
   }
 }

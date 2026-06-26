@@ -136,10 +136,9 @@ class EditLogic extends GetxController {
       state.currentDiary = state.originalDiary!.clone();
       // 获取分类名称
       if (state.originalDiary!.categoryId != null) {
-        state.categoryName =
-            IsarUtil.getCategoryName(
-              state.originalDiary!.categoryId!,
-            )!.categoryName;
+        state.categoryName = IsarUtil.getCategoryName(
+          state.originalDiary!.categoryId!,
+        )!.categoryName;
       }
       // 初始化标题控制器
       titleTextEditingController.text = state.originalDiary!.title;
@@ -210,11 +209,11 @@ class EditLogic extends GetxController {
     return state.type == DiaryType.markdown
         ? _markdownToPlainText(markdownTextEditingController!.text)
         : quillController!.document.toPlainText([
-          ImageEmbedBuilder(isEdit: true),
-          VideoEmbedBuilder(isEdit: true),
-          AudioEmbedBuilder(isEdit: true),
-          TextIndentEmbedBuilder(isEdit: true),
-        ]).trim();
+            ImageEmbedBuilder(isEdit: true),
+            VideoEmbedBuilder(isEdit: true),
+            AudioEmbedBuilder(isEdit: true),
+            TextIndentEmbedBuilder(isEdit: true),
+          ]).trim();
   }
 
   String _markdownToPlainText(String markdown) {
@@ -405,10 +404,9 @@ class EditLogic extends GetxController {
     state.isSaving = true;
     update(['modal']);
     // 根据文本中的实际内容移除不需要的资源
-    final originContent =
-        state.type == DiaryType.markdown
-            ? markdownTextEditingController!.text.trim()
-            : jsonEncode(quillController!.document.toDelta().toJson());
+    final originContent = state.type == DiaryType.markdown
+        ? markdownTextEditingController!.text.trim()
+        : jsonEncode(quillController!.document.toDelta().toJson());
     final needImage = await Kmp.findMatches(
       text: originContent,
       patterns: state.imagePathList,
@@ -469,10 +467,9 @@ class EditLogic extends GetxController {
         : Get.back(result: 'changed');
     if (!context.mounted) return;
     toast.success(
-      message:
-          state.isNew
-              ? context.l10n.editSaveSuccess
-              : context.l10n.editChangeSuccess,
+      message: state.isNew
+          ? context.l10n.editSaveSuccess
+          : context.l10n.editChangeSuccess,
     );
   }
 

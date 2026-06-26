@@ -15,8 +15,9 @@ class MarkdownVideoEmbed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final videoPath =
-        isEdit ? videoName : FileUtil.getRealPath('video', videoName);
+    final videoPath = isEdit
+        ? videoName
+        : FileUtil.getRealPath('video', videoName);
 
     return Center(
       child: ConstrainedBox(

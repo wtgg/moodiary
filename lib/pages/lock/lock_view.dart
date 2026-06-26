@@ -16,7 +16,7 @@ class LockPage extends StatelessWidget {
 
     final buttonSize =
         (context.textTheme.displayLarge!.fontSize! *
-            context.textTheme.displayLarge!.height!);
+        context.textTheme.displayLarge!.height!);
     Widget buildNumButton(String num) {
       return Ink(
         decoration: BoxDecoration(
@@ -96,16 +96,15 @@ class LockPage extends StatelessWidget {
                 Obx(() {
                   return AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
-                    child:
-                        state.isCheck.value
-                            ? const FaIcon(
-                              FontAwesomeIcons.unlock,
-                              key: ValueKey('unlock'),
-                            )
-                            : const FaIcon(
-                              FontAwesomeIcons.lock,
-                              key: ValueKey('lock'),
-                            ),
+                    child: state.isCheck.value
+                        ? const FaIcon(
+                            FontAwesomeIcons.unlock,
+                            key: ValueKey('unlock'),
+                          )
+                        : const FaIcon(
+                            FontAwesomeIcons.lock,
+                            key: ValueKey('lock'),
+                          ),
                   );
                 }),
                 Text(

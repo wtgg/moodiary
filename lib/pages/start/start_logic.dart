@@ -36,9 +36,8 @@ class StartLogic extends GetxController {
         oaid = await OAIDChannel.getOAID();
         break;
       case 'ios':
-        oaid =
-            ((await PackageUtil.getInfo()) as IosDeviceInfo)
-                .identifierForVendor;
+        oaid = ((await PackageUtil.getInfo()) as IosDeviceInfo)
+            .identifierForVendor;
         break;
       case 'macos':
         oaid = ((await PackageUtil.getInfo()) as MacOsDeviceInfo).systemGUID;

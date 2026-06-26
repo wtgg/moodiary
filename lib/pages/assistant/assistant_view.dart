@@ -87,10 +87,9 @@ class AssistantPage extends StatelessWidget {
                       MarkdownBlock(
                         data: messageList[index].content,
                         selectable: true,
-                        config:
-                            context.isDarkMode
-                                ? MarkdownConfig.darkConfig
-                                : MarkdownConfig.defaultConfig,
+                        config: context.isDarkMode
+                            ? MarkdownConfig.darkConfig
+                            : MarkdownConfig.defaultConfig,
                       ),
                     ],
                   ),
@@ -117,10 +116,9 @@ class AssistantPage extends StatelessWidget {
                       MarkdownBlock(
                         data: messageList[index].content,
                         selectable: true,
-                        config:
-                            context.isDarkMode
-                                ? MarkdownConfig.darkConfig
-                                : MarkdownConfig.defaultConfig,
+                        config: context.isDarkMode
+                            ? MarkdownConfig.darkConfig
+                            : MarkdownConfig.defaultConfig,
                       ),
                     ],
                   ),

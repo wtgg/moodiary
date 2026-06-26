@@ -54,10 +54,9 @@ class WebDavLogic extends GetxController {
   Future<void> checkConnectivity() async {
     state.connectivityStatus.value = WebDavConnectivityStatus.connecting;
     final res = await webDav.checkConnectivity();
-    state.connectivityStatus.value =
-        res
-            ? WebDavConnectivityStatus.connected
-            : WebDavConnectivityStatus.unconnected;
+    state.connectivityStatus.value = res
+        ? WebDavConnectivityStatus.connected
+        : WebDavConnectivityStatus.unconnected;
   }
 
   void unFocus() {

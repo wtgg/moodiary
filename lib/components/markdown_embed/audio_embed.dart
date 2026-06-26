@@ -15,10 +15,9 @@ class MarkdownAudioEmbed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final path =
-        isEdit
-            ? FileUtil.getCachePath(audioName)
-            : FileUtil.getRealPath('audio', audioName);
+    final path = isEdit
+        ? FileUtil.getCachePath(audioName)
+        : FileUtil.getRealPath('audio', audioName);
 
     return AudioPlayerComponent(path: path); // 使用音频播放器组件渲染
   }

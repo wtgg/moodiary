@@ -135,10 +135,9 @@ class Format {
           formatOption: FormatOption.formatList,
           controller: controller,
           selection: selection,
-          character:
-              customBulletedListCharacter != null
-                  ? '$customBulletedListCharacter '
-                  : '- ',
+          character: customBulletedListCharacter != null
+              ? '$customBulletedListCharacter '
+              : '- ',
           placeholder: 'Bulleted list',
         ).format();
         break;
@@ -199,10 +198,9 @@ class Format {
     );
     reversedAfterText = String.fromCharCodes(afterText.runes.toList().reversed);
 
-    character =
-        multipleCharacters != null
-            ? multipleCharacters![multipleCharactersOption ?? 0]
-            : character ?? '';
+    character = multipleCharacters != null
+        ? multipleCharacters![multipleCharactersOption ?? 0]
+        : character ?? '';
 
     if (controller.text.isNotEmpty && selectionText.isNotEmpty) {
       newText = selectionText;

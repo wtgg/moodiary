@@ -88,19 +88,17 @@ class WebDavDashboardLogic extends GetxController {
   Future<void> checkConnectivity() async {
     state.connectivityStatus.value = WebDavConnectivityStatus.connecting;
     final res = await WebDavUtil().checkConnectivity();
-    state.connectivityStatus.value =
-        res
-            ? WebDavConnectivityStatus.connected
-            : WebDavConnectivityStatus.unconnected;
+    state.connectivityStatus.value = res
+        ? WebDavConnectivityStatus.connected
+        : WebDavConnectivityStatus.unconnected;
   }
 
   Future<void> fetchingWebDavSyncFlag() async {
     state.webdavSyncMap = await WebDavUtil().fetchServerSyncData();
-    state.webDavDiaryCount.value =
-        state.webdavSyncMap.values
-            .where((element) => element != 'delete')
-            .length
-            .toString();
+    state.webDavDiaryCount.value = state.webdavSyncMap.values
+        .where((element) => element != 'delete')
+        .length
+        .toString();
   }
 
   void toWebDavPage() async {

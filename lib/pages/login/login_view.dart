@@ -21,10 +21,9 @@ class LoginPage extends StatelessWidget {
           ),
           body: AnimatedSwitcher(
             duration: const Duration(milliseconds: 200),
-            child:
-                state.isLogin
-                    ? const LoginFormComponent()
-                    : const RegisterFormComponent(),
+            child: state.isLogin
+                ? const LoginFormComponent()
+                : const RegisterFormComponent(),
           ),
         );
       },

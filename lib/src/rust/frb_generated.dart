@@ -1133,56 +1133,60 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_AesEncryption =>
-      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAesEncryption;
+  get rust_arc_increment_strong_count_AesEncryption => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAesEncryption;
 
   RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_AesEncryption =>
-      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAesEncryption;
+  get rust_arc_decrement_strong_count_AesEncryption => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAesEncryption;
 
   RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_FontReader =>
-      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFontReader;
+  get rust_arc_increment_strong_count_FontReader => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFontReader;
 
   RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_FontReader =>
-      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFontReader;
+  get rust_arc_decrement_strong_count_FontReader => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFontReader;
 
   RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_ImageCompress =>
-      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerImageCompress;
+  get rust_arc_increment_strong_count_ImageCompress => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerImageCompress;
 
   RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_ImageCompress =>
-      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerImageCompress;
+  get rust_arc_decrement_strong_count_ImageCompress => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerImageCompress;
 
   RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_JiebaRs =>
-      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJiebaRs;
+  get rust_arc_increment_strong_count_JiebaRs => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJiebaRs;
 
   RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_JiebaRs =>
-      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJiebaRs;
+  get rust_arc_decrement_strong_count_JiebaRs => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJiebaRs;
 
   RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_Keyword =>
-      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeyword;
+  get rust_arc_increment_strong_count_Keyword => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeyword;
 
   RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_Keyword =>
-      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeyword;
+  get rust_arc_decrement_strong_count_Keyword => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeyword;
 
-  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_Kmp =>
-      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKmp;
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_Kmp => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKmp;
 
-  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_Kmp =>
-      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKmp;
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_Kmp => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKmp;
 
-  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_Zip =>
-      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerZip;
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_Zip => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerZip;
 
-  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_Zip =>
-      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerZip;
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_Zip => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerZip;
 
   @protected
   AnyhowException dco_decode_AnyhowException(dynamic raw) {

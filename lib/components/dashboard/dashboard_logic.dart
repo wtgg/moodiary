@@ -63,10 +63,9 @@ class DashboardLogic extends GetxController {
     //去掉没有天气
     weatherList.removeWhere((item) => item.isEmpty);
     if (moodList.isNotEmpty) {
-      recentMood.value =
-          ArrayUtil.countList(
-            moodList,
-          ).entries.reduce((a, b) => a.value > b.value ? a : b).key.toString();
+      recentMood.value = ArrayUtil.countList(
+        moodList,
+      ).entries.reduce((a, b) => a.value > b.value ? a : b).key.toString();
     } else {
       recentMood.value = 'none';
     }
@@ -75,10 +74,9 @@ class DashboardLogic extends GetxController {
         weatherList.length,
         (index) => weatherList[index].first,
       );
-      recentWeather.value =
-          ArrayUtil.countList(
-            weatherCode,
-          ).entries.reduce((a, b) => a.value > b.value ? a : b).key;
+      recentWeather.value = ArrayUtil.countList(
+        weatherCode,
+      ).entries.reduce((a, b) => a.value > b.value ? a : b).key;
     } else {
       recentWeather.value = 'none';
     }

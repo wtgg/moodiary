@@ -51,10 +51,9 @@ class EditPage extends StatelessWidget {
     required Brightness brightness,
     required String data,
   }) {
-    final config =
-        brightness == Brightness.dark
-            ? MarkdownConfig.darkConfig
-            : MarkdownConfig.defaultConfig;
+    final config = brightness == Brightness.dark
+        ? MarkdownConfig.darkConfig
+        : MarkdownConfig.defaultConfig;
     return MarkdownWidget(
       data: data,
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
@@ -95,22 +94,22 @@ class EditPage extends StatelessWidget {
     Widget? buildTagList() {
       return state.currentDiary.tags.isNotEmpty
           ? Wrap(
-            spacing: 8.0,
-            children: List.generate(state.currentDiary.tags.length, (index) {
-              return Chip(
-                label: Text(
-                  state.currentDiary.tags[index],
-                  style: TextStyle(
-                    color: context.theme.colorScheme.onSecondaryContainer,
+              spacing: 8.0,
+              children: List.generate(state.currentDiary.tags.length, (index) {
+                return Chip(
+                  label: Text(
+                    state.currentDiary.tags[index],
+                    style: TextStyle(
+                      color: context.theme.colorScheme.onSecondaryContainer,
+                    ),
                   ),
-                ),
-                backgroundColor: context.theme.colorScheme.secondaryContainer,
-                onDeleted: () {
-                  logic.removeTag(index);
-                },
-              );
-            }),
-          )
+                  backgroundColor: context.theme.colorScheme.secondaryContainer,
+                  onDeleted: () {
+                    logic.removeTag(index);
+                  },
+                );
+              }),
+            )
           : null;
     }
 
@@ -457,10 +456,10 @@ class EditPage extends StatelessWidget {
               allowMulti
                   ? await logic.pickMultiPhoto(context)
                   : await logic.pickPhoto(
-                    ImageSource.gallery,
-                    context,
-                    isMarkdown: isMarkdown,
-                  );
+                      ImageSource.gallery,
+                      context,
+                      isMarkdown: isMarkdown,
+                    );
             },
           ),
           if (Platform.isAndroid || Platform.isIOS)
@@ -615,21 +614,19 @@ class EditPage extends StatelessWidget {
             builder: (_) {
               return AdaptiveListTile(
                 title: context.l10n.editWeather,
-                subtitle:
-                    state.currentDiary.weather.isNotEmpty
-                        ? Text(
-                          '${state.currentDiary.weather[2]} ${state.currentDiary.weather[1]}°C',
-                        )
-                        : null,
-                trailing:
-                    state.isProcessing
-                        ? const CircularProgressIndicator()
-                        : IconButton.filledTonal(
-                          onPressed: () async {
-                            await logic.getPositionAndWeather(context: context);
-                          },
-                          icon: const Icon(Icons.location_on),
-                        ),
+                subtitle: state.currentDiary.weather.isNotEmpty
+                    ? Text(
+                        '${state.currentDiary.weather[2]} ${state.currentDiary.weather[1]}°C',
+                      )
+                    : null,
+                trailing: state.isProcessing
+                    ? const CircularProgressIndicator()
+                    : IconButton.filledTonal(
+                        onPressed: () async {
+                          await logic.getPositionAndWeather(context: context);
+                        },
+                        icon: const Icon(Icons.location_on),
+                      ),
               );
             },
           ),
@@ -638,10 +635,9 @@ class EditPage extends StatelessWidget {
             builder: (_) {
               return AdaptiveListTile(
                 title: context.l10n.editCategory,
-                subtitle:
-                    state.categoryName.isNotEmpty
-                        ? Text(state.categoryName)
-                        : null,
+                subtitle: state.categoryName.isNotEmpty
+                    ? Text(state.categoryName)
+                    : null,
                 trailing: IconButton.filledTonal(
                   onPressed: () {
                     showFloatingModalBottomSheet(
@@ -962,16 +958,15 @@ class EditPage extends StatelessWidget {
               return AnimatedSwitcher(
                 duration: const Duration(milliseconds: 150),
                 reverseDuration: const Duration(milliseconds: 100),
-                child:
-                    state.renderMarkdown.value
-                        ? const Icon(
-                          Icons.visibility_off_rounded,
-                          key: ValueKey('off_icon'),
-                        )
-                        : const Icon(
-                          Icons.visibility_rounded,
-                          key: ValueKey('on_icon'),
-                        ),
+                child: state.renderMarkdown.value
+                    ? const Icon(
+                        Icons.visibility_off_rounded,
+                        key: ValueKey('off_icon'),
+                      )
+                    : const Icon(
+                        Icons.visibility_rounded,
+                        key: ValueKey('on_icon'),
+                      ),
               );
             }),
           ),
@@ -1014,40 +1009,39 @@ class EditPage extends StatelessWidget {
           child: Obx(() {
             return AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
-              child:
-                  !state.renderMarkdown.value
-                      ? GestureDetector(
-                        onTap: logic.focusContent,
-                        behavior: HitTestBehavior.translucent,
-                        child: Align(
-                          alignment: Alignment.topCenter,
-                          child: TextField(
-                            controller: logic.markdownTextEditingController,
-                            focusNode: logic.contentFocusNode,
-                            maxLength: null,
-                            decoration: InputDecoration(
-                              border: InputBorder.none,
-                              hintText: context.l10n.editContent,
-                              contentPadding: const EdgeInsets.fromLTRB(
-                                16,
-                                20,
-                                16,
-                                20,
-                              ),
-                              hintStyle: context.textTheme.bodyLarge?.copyWith(
-                                fontSize: 20,
-                                height: 1.5,
-                                color: Colors.grey.withValues(alpha: 0.6),
-                              ),
+              child: !state.renderMarkdown.value
+                  ? GestureDetector(
+                      onTap: logic.focusContent,
+                      behavior: HitTestBehavior.translucent,
+                      child: Align(
+                        alignment: Alignment.topCenter,
+                        child: TextField(
+                          controller: logic.markdownTextEditingController,
+                          focusNode: logic.contentFocusNode,
+                          maxLength: null,
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            hintText: context.l10n.editContent,
+                            contentPadding: const EdgeInsets.fromLTRB(
+                              16,
+                              20,
+                              16,
+                              20,
                             ),
-                            maxLines: null,
+                            hintStyle: context.textTheme.bodyLarge?.copyWith(
+                              fontSize: 20,
+                              height: 1.5,
+                              color: Colors.grey.withValues(alpha: 0.6),
+                            ),
                           ),
+                          maxLines: null,
                         ),
-                      )
-                      : _buildMarkdownWidget(
-                        brightness: context.theme.colorScheme.brightness,
-                        data: logic.markdownTextEditingController!.text,
                       ),
+                    )
+                  : _buildMarkdownWidget(
+                      brightness: context.theme.colorScheme.brightness,
+                      data: logic.markdownTextEditingController!.text,
+                    ),
             );
           }),
         );
@@ -1157,10 +1151,9 @@ class EditPage extends StatelessWidget {
                   ],
                 ),
                 body: SafeArea(
-                  child:
-                      state.isInit
-                          ? buildWriting()
-                          : const Center(child: CircularProgressIndicator()),
+                  child: state.isInit
+                      ? buildWriting()
+                      : const Center(child: CircularProgressIndicator()),
                 ),
               );
             },

@@ -53,29 +53,29 @@ class LocalSendClientComponent extends StatelessWidget {
       return Obx(() {
         return state.isSending.value
             ? ListTile(
-              title: Obx(() {
-                return LinearProgressIndicator(
-                  value: state.progress.value,
-                  borderRadius: BorderRadius.circular(2.0),
-                );
-              }),
-              subtitle: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Obx(() {
-                    return Text(
-                      '${state.sendCount.value} / ${state.diaryToSend.length}',
-                    );
-                  }),
-                  Obx(() {
-                    final speed = FileUtil.bytesToUnits(
-                      state.speed.value.toInt(),
-                    );
-                    return Text('${speed['size']}${speed['unit']}/s');
-                  }),
-                ],
-              ),
-            )
+                title: Obx(() {
+                  return LinearProgressIndicator(
+                    value: state.progress.value,
+                    borderRadius: BorderRadius.circular(2.0),
+                  );
+                }),
+                subtitle: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Obx(() {
+                      return Text(
+                        '${state.sendCount.value} / ${state.diaryToSend.length}',
+                      );
+                    }),
+                    Obx(() {
+                      final speed = FileUtil.bytesToUnits(
+                        state.speed.value.toInt(),
+                      );
+                      return Text('${speed['size']}${speed['unit']}/s');
+                    }),
+                  ],
+                ),
+              )
             : const SizedBox.shrink();
       });
     }

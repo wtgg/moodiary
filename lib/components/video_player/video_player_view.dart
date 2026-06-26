@@ -17,8 +17,9 @@ class VideoPlayerComponent extends StatelessWidget {
       VideoPlayerLogic(videoPath: videoPath),
       tag: videoPath,
     );
-    final VideoPlayerState state =
-        Bind.find<VideoPlayerLogic>(tag: videoPath).state;
+    final VideoPlayerState state = Bind.find<VideoPlayerLogic>(
+      tag: videoPath,
+    ).state;
 
     // Widget buildCustomTheme({required Widget child}) {
     //   if (Platform.isAndroid || Platform.isIOS) {

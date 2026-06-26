@@ -12,17 +12,15 @@ class _TrianglePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint =
-        Paint()
-          ..color = color
-          ..style = PaintingStyle.fill;
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill;
 
-    final path =
-        Path()
-          ..moveTo(0, size.height)
-          ..lineTo(size.width, size.height)
-          ..lineTo(size.width / 2, 0)
-          ..close();
+    final path = Path()
+      ..moveTo(0, size.height)
+      ..lineTo(size.width, size.height)
+      ..lineTo(size.width / 2, 0)
+      ..close();
 
     canvas.drawPath(path, paint);
   }

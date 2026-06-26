@@ -32,57 +32,57 @@ class MapPage extends StatelessWidget {
         builder: (_) {
           return state.currentLatLng != null && state.tiandituKey != null
               ? FlutterMap(
-                mapController: logic.mapController,
-                options: MapOptions(
-                  initialCenter: state.currentLatLng!,
-                  minZoom: 4.0,
-                  initialZoom: 16.0,
-                  maxZoom: 18.0,
-                ),
-                children: [
-                  TileLayer(
-                    urlTemplate:
-                        'http://t6.tianditu.gov.cn/vec_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=vec&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=${state.tiandituKey}',
-                    tileProvider: CachedTileProvider(
-                      store: HiveCacheStore(
-                        FileUtil.getRealPath('hive_cache', ''),
-                        hiveBoxName: 'HiveCache',
-                      ),
-                      dio: HttpUtil().dio,
-                    ),
-                    tileSize: 256,
+                  mapController: logic.mapController,
+                  options: MapOptions(
+                    initialCenter: state.currentLatLng!,
+                    minZoom: 4.0,
+                    initialZoom: 16.0,
+                    maxZoom: 18.0,
                   ),
-                  TileLayer(
-                    urlTemplate:
-                        'http://t6.tianditu.gov.cn/cva_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=cva&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=${state.tiandituKey}',
-                    tileProvider: CachedTileProvider(
-                      store: HiveCacheStore(
-                        FileUtil.getRealPath('hive_cache', ''),
-                        hiveBoxName: 'HiveCache',
+                  children: [
+                    TileLayer(
+                      urlTemplate:
+                          'http://t6.tianditu.gov.cn/vec_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=vec&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=${state.tiandituKey}',
+                      tileProvider: CachedTileProvider(
+                        store: HiveCacheStore(
+                          FileUtil.getRealPath('hive_cache', ''),
+                          hiveBoxName: 'HiveCache',
+                        ),
+                        dio: HttpUtil().dio,
                       ),
-                      dio: HttpUtil().dio,
+                      tileSize: 256,
                     ),
-                    tileSize: 256,
-                  ),
-                  MarkerClusterLayerWidget(
-                    options: MarkerClusterLayerOptions(
-                      markers: List.generate(state.diaryMapItemList.length, (
-                        index,
-                      ) {
-                        return Marker(
-                          point: state.diaryMapItemList[index].latLng,
-                          child: GestureDetector(
-                            onTap: () async {
-                              await logic.toDiaryPage(
-                                isarId: state.diaryMapItemList[index].id,
-                              );
-                            },
-                            child:
-                                state
-                                        .diaryMapItemList[index]
-                                        .coverImageName
-                                        .isNotEmpty
-                                    ? Bubble(
+                    TileLayer(
+                      urlTemplate:
+                          'http://t6.tianditu.gov.cn/cva_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=cva&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=${state.tiandituKey}',
+                      tileProvider: CachedTileProvider(
+                        store: HiveCacheStore(
+                          FileUtil.getRealPath('hive_cache', ''),
+                          hiveBoxName: 'HiveCache',
+                        ),
+                        dio: HttpUtil().dio,
+                      ),
+                      tileSize: 256,
+                    ),
+                    MarkerClusterLayerWidget(
+                      options: MarkerClusterLayerOptions(
+                        markers: List.generate(state.diaryMapItemList.length, (
+                          index,
+                        ) {
+                          return Marker(
+                            point: state.diaryMapItemList[index].latLng,
+                            child: GestureDetector(
+                              onTap: () async {
+                                await logic.toDiaryPage(
+                                  isarId: state.diaryMapItemList[index].id,
+                                );
+                              },
+                              child:
+                                  state
+                                      .diaryMapItemList[index]
+                                      .coverImageName
+                                      .isNotEmpty
+                                  ? Bubble(
                                       backgroundColor:
                                           context.theme.colorScheme.tertiary,
                                       borderRadius: 8,
@@ -109,59 +109,59 @@ class MapPage extends StatelessWidget {
                                         ),
                                       ),
                                     )
-                                    : FaIcon(
+                                  : FaIcon(
                                       FontAwesomeIcons.locationDot,
                                       color: context.theme.colorScheme.tertiary,
                                     ),
-                          ),
-                          width:
-                              state
-                                      .diaryMapItemList[index]
-                                      .coverImageName
-                                      .isNotEmpty
-                                  ? 56
-                                  : 30,
-                          height:
-                              state
-                                      .diaryMapItemList[index]
-                                      .coverImageName
-                                      .isNotEmpty
-                                  ? 64
-                                  : 30,
-                        );
-                      }),
-                      rotate: true,
-                      maxZoom: 18.0,
-                      forceIntegerZoomLevel: true,
-                      showPolygon: false,
-                      builder: (context, markers) {
-                        return Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            color: context.theme.colorScheme.tertiaryContainer,
-                            border: Border.all(
-                              color: context.theme.colorScheme.tertiary,
-                              width: 2,
                             ),
-                          ),
-                          child: Center(
-                            child: Text(
-                              markers.length.toString(),
-                              style: TextStyle(
-                                color:
-                                    context
-                                        .theme
-                                        .colorScheme
-                                        .onTertiaryContainer,
+                            width:
+                                state
+                                    .diaryMapItemList[index]
+                                    .coverImageName
+                                    .isNotEmpty
+                                ? 56
+                                : 30,
+                            height:
+                                state
+                                    .diaryMapItemList[index]
+                                    .coverImageName
+                                    .isNotEmpty
+                                ? 64
+                                : 30,
+                          );
+                        }),
+                        rotate: true,
+                        maxZoom: 18.0,
+                        forceIntegerZoomLevel: true,
+                        showPolygon: false,
+                        builder: (context, markers) {
+                          return Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                              color:
+                                  context.theme.colorScheme.tertiaryContainer,
+                              border: Border.all(
+                                color: context.theme.colorScheme.tertiary,
+                                width: 2,
                               ),
                             ),
-                          ),
-                        );
-                      },
+                            child: Center(
+                              child: Text(
+                                markers.length.toString(),
+                                style: TextStyle(
+                                  color: context
+                                      .theme
+                                      .colorScheme
+                                      .onTertiaryContainer,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ],
-              )
+                  ],
+                )
               : const Center(child: CircularProgressIndicator());
         },
       ),

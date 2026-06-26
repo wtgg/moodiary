@@ -28,10 +28,9 @@ class VideoEmbedBuilder extends EmbedBuilder {
   @override
   Widget build(BuildContext context, EmbedContext embedContext) {
     final videoEmbed = VideoBlockEmbed(embedContext.node.value.data);
-    final videoPath =
-        isEdit
-            ? videoEmbed.name
-            : FileUtil.getRealPath('video', videoEmbed.name);
+    final videoPath = isEdit
+        ? videoEmbed.name
+        : FileUtil.getRealPath('video', videoEmbed.name);
 
     return Center(
       child: ConstrainedBox(

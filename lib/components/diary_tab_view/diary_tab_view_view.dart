@@ -100,15 +100,14 @@ class DiaryTabViewComponent extends StatelessWidget {
               return SliverAnimatedSwitcher(
                 duration: const Duration(milliseconds: 150),
                 reverseDuration: const Duration(milliseconds: 100),
-                child:
-                    state.isFetching.value
-                        ? _buildPlaceholder(placeholderHeight)
-                        : state.diaryList.isEmpty
-                        ? _buildEmpty(context, placeholderHeight)
-                        : switch (logic.diaryLogic.state.viewModeType.value) {
-                          ViewModeType.list => buildList(),
-                          ViewModeType.grid => buildGrid(),
-                        },
+                child: state.isFetching.value
+                    ? _buildPlaceholder(placeholderHeight)
+                    : state.diaryList.isEmpty
+                    ? _buildEmpty(context, placeholderHeight)
+                    : switch (logic.diaryLogic.state.viewModeType.value) {
+                        ViewModeType.list => buildList(),
+                        ViewModeType.grid => buildGrid(),
+                      },
               );
             }),
           ],

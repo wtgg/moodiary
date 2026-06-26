@@ -27,10 +27,9 @@ class SmallThumbShape extends SfThumbShape {
   }) {
     // 使用原有逻辑绘制缩小的滑块
     final double radius = getPreferredSize(themeData).width / 2;
-    final Paint thumbPaint =
-        Paint()
-          ..color = themeData.thumbColor ?? Colors.blue
-          ..isAntiAlias = true;
+    final Paint thumbPaint = Paint()
+      ..color = themeData.thumbColor ?? Colors.blue
+      ..isAntiAlias = true;
 
     context.canvas.drawCircle(center, radius, thumbPaint);
 
@@ -91,18 +90,14 @@ class AudioPlayerComponent extends StatelessWidget {
                     children: [
                       Obx(() {
                         return SfSlider(
-                          value:
-                              state.totalDuration.value != Duration.zero
-                                  ? ((state
-                                              .currentDuration
-                                              .value
-                                              .inMilliseconds /
-                                          state
-                                              .totalDuration
-                                              .value
-                                              .inMilliseconds)
-                                      .clamp(0, 1))
-                                  : 0,
+                          value: state.totalDuration.value != Duration.zero
+                              ? ((state.currentDuration.value.inMilliseconds /
+                                        state
+                                            .totalDuration
+                                            .value
+                                            .inMilliseconds)
+                                    .clamp(0, 1))
+                              : 0,
                           onChangeEnd: (value) {
                             logic.to(value);
                           },
@@ -127,11 +122,10 @@ class AudioPlayerComponent extends StatelessWidget {
                                     .split('.')[0]
                                     .padLeft(8, '0'),
                                 style: TextStyle(
-                                  color:
-                                      context
-                                          .theme
-                                          .colorScheme
-                                          .onSecondaryContainer,
+                                  color: context
+                                      .theme
+                                      .colorScheme
+                                      .onSecondaryContainer,
                                 ),
                               );
                             }),
@@ -154,11 +148,10 @@ class AudioPlayerComponent extends StatelessWidget {
                                     .split('.')[0]
                                     .padLeft(8, '0'),
                                 style: TextStyle(
-                                  color:
-                                      context
-                                          .theme
-                                          .colorScheme
-                                          .onSecondaryContainer,
+                                  color: context
+                                      .theme
+                                      .colorScheme
+                                      .onSecondaryContainer,
                                 ),
                               );
                             }),

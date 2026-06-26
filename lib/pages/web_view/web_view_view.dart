@@ -47,10 +47,9 @@ class WebViewPage extends StatelessWidget {
                   Obx(() {
                     return Container(
                       height: padding.top,
-                      color:
-                          state.progress.value == 1
-                              ? AppColor.answerColor
-                              : null,
+                      color: state.progress.value == 1
+                          ? AppColor.answerColor
+                          : null,
                     );
                   }),
                   Expanded(

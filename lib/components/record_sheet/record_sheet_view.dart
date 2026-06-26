@@ -30,31 +30,30 @@ class RecordSheetComponent extends StatelessWidget {
                   child: Obx(() {
                     return AnimatedSwitcher(
                       duration: const Duration(milliseconds: 100),
-                      child:
-                          state.isStarted.value
-                              ? const WaveFormComponent()
-                              : Center(
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      color: context.theme.colorScheme.outline,
-                                      width: 4.0,
-                                    ),
-                                    shape: BoxShape.circle,
+                      child: state.isStarted.value
+                          ? const WaveFormComponent()
+                          : Center(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    color: context.theme.colorScheme.outline,
+                                    width: 4.0,
                                   ),
-                                  child: IconButton(
-                                    onPressed: () {
-                                      logic.startRecorder();
-                                    },
-                                    padding: EdgeInsets.zero,
-                                    icon: const Icon(
-                                      Icons.circle,
-                                      size: 48,
-                                      color: Colors.redAccent,
-                                    ),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: IconButton(
+                                  onPressed: () {
+                                    logic.startRecorder();
+                                  },
+                                  padding: EdgeInsets.zero,
+                                  icon: const Icon(
+                                    Icons.circle,
+                                    size: 48,
+                                    color: Colors.redAccent,
                                   ),
                                 ),
                               ),
+                            ),
                     );
                   }),
                 ),
@@ -66,56 +65,54 @@ class RecordSheetComponent extends StatelessWidget {
                       minHeight: 0,
                       maxHeight: state.height.value,
                       alignment: Alignment.center,
-                      child:
-                          state.isStarted.value
-                              ? Column(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
-                                key: const ValueKey('playButton'),
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Obx(() {
-                                        return Text(
-                                          state.durationTime.value
-                                              .toString()
-                                              .split('.')[0],
-                                        );
-                                      }),
-                                    ],
-                                  ),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      TextButton(
-                                        onPressed: () {
-                                          logic.cancelRecorder();
-                                        },
-                                        child: Text(context.l10n.cancel),
+                      child: state.isStarted.value
+                          ? Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              key: const ValueKey('playButton'),
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Obx(() {
+                                      return Text(
+                                        state.durationTime.value
+                                            .toString()
+                                            .split('.')[0],
+                                      );
+                                    }),
+                                  ],
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    TextButton(
+                                      onPressed: () {
+                                        logic.cancelRecorder();
+                                      },
+                                      child: Text(context.l10n.cancel),
+                                    ),
+                                    FilledButton(
+                                      onPressed: () {
+                                        state.isRecording.value
+                                            ? logic.pauseRecorder()
+                                            : logic.resumeRecorder();
+                                      },
+                                      child: AnimatedIcon(
+                                        icon: AnimatedIcons.play_pause,
+                                        progress: logic.animationController,
                                       ),
-                                      FilledButton(
-                                        onPressed: () {
-                                          state.isRecording.value
-                                              ? logic.pauseRecorder()
-                                              : logic.resumeRecorder();
-                                        },
-                                        child: AnimatedIcon(
-                                          icon: AnimatedIcons.play_pause,
-                                          progress: logic.animationController,
-                                        ),
-                                      ),
-                                      TextButton(
-                                        onPressed: () {
-                                          logic.stopRecorder(context);
-                                        },
-                                        child: Text(context.l10n.save),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              )
-                              : null,
+                                    ),
+                                    TextButton(
+                                      onPressed: () {
+                                        logic.stopRecorder(context);
+                                      },
+                                      child: Text(context.l10n.save),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            )
+                          : null,
                     ),
                   );
                 }),

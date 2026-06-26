@@ -21,60 +21,58 @@ class SyncDashBoardComponent extends StatelessWidget {
       builder: (_) {
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 400),
-          child:
-              !state.isFetching
-                  ? Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Expanded(
-                        child: PageView(
-                          controller: logic.pageController,
-                          children: const [
-                            WebDavDashboardComponent(),
-                            LocalSendComponent(isDashboard: true),
-                          ],
-                        ),
+          child: !state.isFetching
+              ? Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Expanded(
+                      child: PageView(
+                        controller: logic.pageController,
+                        children: const [
+                          WebDavDashboardComponent(),
+                          LocalSendComponent(isDashboard: true),
+                        ],
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            IconButton(
-                              onPressed: () {
-                                logic.changePage(0);
-                              },
-                              icon: const Icon(Icons.chevron_left_rounded),
-                            ),
-                            Expanded(
-                              child: Center(
-                                child: SmoothPageIndicator(
-                                  controller: logic.pageController,
-                                  count: 2,
-                                  axisDirection: Axis.horizontal,
-                                  effect: ExpandingDotsEffect(
-                                    dotWidth: 8.0,
-                                    dotHeight: 8.0,
-                                    activeDotColor:
-                                        context.theme.colorScheme.primary,
-                                    dotColor:
-                                        context.theme.colorScheme.secondary,
-                                  ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          IconButton(
+                            onPressed: () {
+                              logic.changePage(0);
+                            },
+                            icon: const Icon(Icons.chevron_left_rounded),
+                          ),
+                          Expanded(
+                            child: Center(
+                              child: SmoothPageIndicator(
+                                controller: logic.pageController,
+                                count: 2,
+                                axisDirection: Axis.horizontal,
+                                effect: ExpandingDotsEffect(
+                                  dotWidth: 8.0,
+                                  dotHeight: 8.0,
+                                  activeDotColor:
+                                      context.theme.colorScheme.primary,
+                                  dotColor: context.theme.colorScheme.secondary,
                                 ),
                               ),
                             ),
-                            IconButton(
-                              onPressed: () {
-                                logic.changePage(1);
-                              },
-                              icon: const Icon(Icons.chevron_right_rounded),
-                            ),
-                          ],
-                        ),
+                          ),
+                          IconButton(
+                            onPressed: () {
+                              logic.changePage(1);
+                            },
+                            icon: const Icon(Icons.chevron_right_rounded),
+                          ),
+                        ],
                       ),
-                    ],
-                  )
-                  : const MoodiaryLoading(),
+                    ),
+                  ],
+                )
+              : const MoodiaryLoading(),
         );
       },
     );

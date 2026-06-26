@@ -58,8 +58,8 @@ class MediaPage extends StatelessWidget {
                           dayTextStylePredicate: ({required DateTime date}) {
                             return state.dateTimeList.contains(date)
                                 ? context.theme.textTheme.labelMedium?.copyWith(
-                                  color: context.theme.colorScheme.primary,
-                                )
+                                    color: context.theme.colorScheme.primary,
+                                  )
                                 : null;
                           },
                           selectableDayPredicate: (DateTime date) {
@@ -116,11 +116,10 @@ class MediaPage extends StatelessWidget {
               ),
               body: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 400),
-                child:
-                    state.isFetching
-                        ? const MoodiaryLoading()
-                        : (state.datetimeMediaMap.isNotEmpty
-                            ? PageClipper(
+                child: state.isFetching
+                    ? const MoodiaryLoading()
+                    : (state.datetimeMediaMap.isNotEmpty
+                          ? PageClipper(
                               child: ScrollablePositionedList.builder(
                                 itemBuilder: (context, index) {
                                   final datetime = state.dateTimeList[index];
@@ -152,7 +151,7 @@ class MediaPage extends StatelessWidget {
                                     logic.scrollOffsetListener,
                               ),
                             )
-                            : Center(
+                          : Center(
                               key: const ValueKey('empty'),
                               child: FaIcon(
                                 FontAwesomeIcons.boxArchive,

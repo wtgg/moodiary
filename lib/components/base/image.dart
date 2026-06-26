@@ -154,10 +154,12 @@ class _MoodiaryImageState extends State<MoodiaryImage> {
       );
 
       final imageSize = widget.size;
-      final width =
-          imageAspect < 1.0 ? imageSize : (imageSize * imageAspect).ceil();
-      final height =
-          imageAspect >= 1.0 ? imageSize : (imageSize / imageAspect).ceil();
+      final width = imageAspect < 1.0
+          ? imageSize
+          : (imageSize * imageAspect).ceil();
+      final height = imageAspect >= 1.0
+          ? imageSize
+          : (imageSize / imageAspect).ceil();
 
       final path = await ImageCacheUtil().getLocalImagePathWithCache(
         imagePath: widget.imagePath,
@@ -205,23 +207,19 @@ class _MoodiaryImageState extends State<MoodiaryImage> {
     const borderWidth = 1.0;
 
     final outerRadius = widget.borderRadius ?? BorderRadius.zero;
-    final innerRadius =
-        widget.showBorder
-            ? _shrinkBorderRadius(outerRadius, borderWidth)
-            : outerRadius;
+    final innerRadius = widget.showBorder
+        ? _shrinkBorderRadius(outerRadius, borderWidth)
+        : outerRadius;
 
     return Container(
       decoration: BoxDecoration(
         borderRadius: outerRadius,
-        border:
-            widget.showBorder
-                ? Border.all(
-                  color: context.theme.colorScheme.outline.withValues(
-                    alpha: 0.6,
-                  ),
-                  width: borderWidth,
-                )
-                : null,
+        border: widget.showBorder
+            ? Border.all(
+                color: context.theme.colorScheme.outline.withValues(alpha: 0.6),
+                width: borderWidth,
+              )
+            : null,
       ),
       margin: widget.padding,
       child: ClipRRect(
@@ -243,18 +241,17 @@ class _MoodiaryImageState extends State<MoodiaryImage> {
 
                 return GestureDetector(
                   key: const ValueKey('image'),
-                  onTap:
-                      widget.onTap != null
-                          ? () async {
-                            if (widget.heroTag != null) {
-                              await precacheImage(
-                                FileImage(File(widget.imagePath)),
-                                context,
-                              );
-                            }
-                            widget.onTap?.call();
+                  onTap: widget.onTap != null
+                      ? () async {
+                          if (widget.heroTag != null) {
+                            await precacheImage(
+                              FileImage(File(widget.imagePath)),
+                              context,
+                            );
                           }
-                          : null,
+                          widget.onTap?.call();
+                        }
+                      : null,
                   behavior: HitTestBehavior.translucent,
                   child: HeroMode(
                     enabled: widget.heroTag != null,

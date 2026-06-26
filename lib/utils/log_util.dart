@@ -11,10 +11,9 @@ class LogUtil {
 
   factory LogUtil() => _instance;
   late final Logger _logger = Logger(
-    output:
-        kDebugMode
-            ? ConsoleOutput()
-            : FileOutput(file: File(FileUtil.getErrorLogPath())),
+    output: kDebugMode
+        ? ConsoleOutput()
+        : FileOutput(file: File(FileUtil.getErrorLogPath())),
     filter: kDebugMode ? DevelopmentFilter() : ProductionFilter(),
   );
 

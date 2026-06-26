@@ -24,19 +24,17 @@ class ColorSheetComponent extends StatelessWidget {
     required BoxConstraints constraints,
     bool isSystemColor = false,
   }) {
-    final customColorScheme =
-        isSystemColor
-            ? (brightness == Brightness.light
-                ? ThemeUtil().lightDynamic!
-                : ThemeUtil().darkDynamic!)
-            : ColorScheme.fromSeed(
-              seedColor: AppColor.themeColorList[realIndex],
-              dynamicSchemeVariant:
-                  (realIndex == 0)
-                      ? DynamicSchemeVariant.monochrome
-                      : DynamicSchemeVariant.tonalSpot,
-              brightness: brightness,
-            );
+    final customColorScheme = isSystemColor
+        ? (brightness == Brightness.light
+              ? ThemeUtil().lightDynamic!
+              : ThemeUtil().darkDynamic!)
+        : ColorScheme.fromSeed(
+            seedColor: AppColor.themeColorList[realIndex],
+            dynamicSchemeVariant: (realIndex == 0)
+                ? DynamicSchemeVariant.monochrome
+                : DynamicSchemeVariant.tonalSpot,
+            brightness: brightness,
+          );
 
     final textPainter = TextPainter(
       text: TextSpan(
@@ -63,46 +61,41 @@ class ColorSheetComponent extends StatelessWidget {
           child: Stack(
             children: [
               AnimatedPositioned(
-                left:
-                    currentColor == realIndex
-                        ? 6
-                        : (constraints.maxWidth / 2 -
-                            textPainter.width / 2 -
-                            4.0),
-                bottom:
-                    currentColor == realIndex
-                        ? 6
-                        : (constraints.maxHeight / 2 -
-                            textPainter.height / 2 -
-                            4.0),
+                left: currentColor == realIndex
+                    ? 6
+                    : (constraints.maxWidth / 2 - textPainter.width / 2 - 4.0),
+                bottom: currentColor == realIndex
+                    ? 6
+                    : (constraints.maxHeight / 2 -
+                          textPainter.height / 2 -
+                          4.0),
                 duration: const Duration(milliseconds: 300),
-                child:
-                    showMarquee
-                        ? SizedBox(
-                          height: textPainter.height,
-                          width: constraints.maxWidth - 8.0,
-                          child: Marquee(
-                            text: AppColor.colorName(realIndex, context),
-                            velocity: 20,
-                            blankSpace: 20,
-                            pauseAfterRound: const Duration(seconds: 1),
-                            accelerationDuration: const Duration(seconds: 1),
-                            accelerationCurve: Curves.linear,
-                            decelerationDuration: const Duration(
-                              milliseconds: 500,
-                            ),
-                            decelerationCurve: Curves.easeOut,
-                            style: textStyle?.copyWith(
-                              color: customColorScheme.onPrimary,
-                            ),
+                child: showMarquee
+                    ? SizedBox(
+                        height: textPainter.height,
+                        width: constraints.maxWidth - 8.0,
+                        child: Marquee(
+                          text: AppColor.colorName(realIndex, context),
+                          velocity: 20,
+                          blankSpace: 20,
+                          pauseAfterRound: const Duration(seconds: 1),
+                          accelerationDuration: const Duration(seconds: 1),
+                          accelerationCurve: Curves.linear,
+                          decelerationDuration: const Duration(
+                            milliseconds: 500,
                           ),
-                        )
-                        : Text(
-                          AppColor.colorName(realIndex, context),
+                          decelerationCurve: Curves.easeOut,
                           style: textStyle?.copyWith(
                             color: customColorScheme.onPrimary,
                           ),
                         ),
+                      )
+                    : Text(
+                        AppColor.colorName(realIndex, context),
+                        style: textStyle?.copyWith(
+                          color: customColorScheme.onPrimary,
+                        ),
+                      ),
               ),
               Positioned(
                 top: 6,
@@ -132,10 +125,9 @@ class ColorSheetComponent extends StatelessWidget {
     // 绘制普通配色
     Widget buildCommonColor() {
       final hasSystemColor = ThemeUtil().supportDynamic;
-      final itemCount =
-          hasSystemColor
-              ? AppColor.themeColorList.length + 1
-              : AppColor.themeColorList.length;
+      final itemCount = hasSystemColor
+          ? AppColor.themeColorList.length + 1
+          : AppColor.themeColorList.length;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,

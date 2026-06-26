@@ -19,14 +19,16 @@ class FloatingModal extends StatelessWidget {
   Widget build(BuildContext context) {
     final padding = MediaQuery.viewInsetsOf(context);
     final size = MediaQuery.sizeOf(context);
-    final maxHeight =
-        isScrollControlled
-            ? size.height - (padding.top - padding.bottom)
-            : size.height * 9.0 / 16.0;
+    final maxHeight = isScrollControlled
+        ? size.height - (padding.top - padding.bottom)
+        : size.height * 9.0 / 16.0;
     return Align(
       alignment: Alignment.bottomCenter,
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: maxHeight+padding.bottom, maxWidth: 640),
+        constraints: BoxConstraints(
+          maxHeight: maxHeight + padding.bottom,
+          maxWidth: 640,
+        ),
         child: Padding(
           padding: EdgeInsets.only(
             left: 16,
@@ -54,9 +56,8 @@ Future<T> showFloatingModalBottomSheet<T>({
     context: context,
     builder: builder,
     enableDrag: isScrollControlled,
-    containerWidget:
-        (_, animation, child) =>
-            FloatingModal(isScrollControlled: isScrollControlled, child: child),
+    containerWidget: (_, animation, child) =>
+        FloatingModal(isScrollControlled: isScrollControlled, child: child),
     expand: false,
   );
 

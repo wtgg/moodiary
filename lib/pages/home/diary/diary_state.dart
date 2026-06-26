@@ -26,8 +26,9 @@ class DiaryState {
       nestedScrollKey.currentState!.outerController;
 
   //视图模式状态
-  late Rx<ViewModeType> viewModeType =
-      ViewModeType.getType(PrefUtil.getValue<int>('homeViewMode')!).obs;
+  late Rx<ViewModeType> viewModeType = ViewModeType.getType(
+    PrefUtil.getValue<int>('homeViewMode')!,
+  ).obs;
 
   //当前tab bar位置
   late int currentTabBarIndex;

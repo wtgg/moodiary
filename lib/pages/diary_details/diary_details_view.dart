@@ -124,12 +124,12 @@ class DiaryDetailsPage extends StatelessWidget {
       builder: (_) {
         final customColorScheme =
             (state.imageColor != null &&
-                    PrefUtil.getValue<bool>('dynamicColor') == true)
-                ? ColorScheme.fromSeed(
-                  seedColor: Color(state.imageColor!),
-                  brightness: context.theme.colorScheme.brightness,
-                )
-                : context.theme.colorScheme;
+                PrefUtil.getValue<bool>('dynamicColor') == true)
+            ? ColorScheme.fromSeed(
+                seedColor: Color(state.imageColor!),
+                brightness: context.theme.colorScheme.brightness,
+              )
+            : context.theme.colorScheme;
         return Theme(
           data: context.theme.copyWith(colorScheme: customColorScheme),
           child: Builder(
@@ -139,15 +139,14 @@ class DiaryDetailsPage extends StatelessWidget {
                 body: CustomScrollView(
                   slivers: [
                     SliverAppBar(
-                      expandedHeight:
-                          state.diaryHeader
-                              ? (state.aspect != null
-                                  ? min(
+                      expandedHeight: state.diaryHeader
+                          ? (state.aspect != null
+                                ? min(
                                     size.width / state.aspect!,
                                     size.height * 0.382,
                                   )
-                                  : null)
-                              : null,
+                                : null)
+                          : null,
                       title: Text(
                         state.diary.title,
                         style: context.textTheme.titleMedium,
@@ -156,13 +155,12 @@ class DiaryDetailsPage extends StatelessWidget {
                       centerTitle: false,
                       flexibleSpace: FlexibleSpaceBar(
                         collapseMode: CollapseMode.pin,
-                        background:
-                            state.diaryHeader
-                                ? ImagesView(
-                                  imageName: state.diary.imageName,
-                                  customColorScheme: customColorScheme,
-                                )
-                                : null,
+                        background: state.diaryHeader
+                            ? ImagesView(
+                                imageName: state.diary.imageName,
+                                customColorScheme: customColorScheme,
+                              )
+                            : null,
                       ),
                       pinned: true,
                       actions: [

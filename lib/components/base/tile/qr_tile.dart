@@ -50,14 +50,14 @@ class QrInputTile extends StatelessWidget {
           (value.isNotNullOrBlank
               ? Text(context.l10n.hasOption)
               : Text(context.l10n.noOption)),
-      tileColor:
-          withStyle ? context.theme.colorScheme.surfaceContainerLow : null,
-      shape:
-          withStyle
-              ? const RoundedRectangleBorder(
-                borderRadius: AppBorderRadius.mediumBorderRadius,
-              )
-              : null,
+      tileColor: withStyle
+          ? context.theme.colorScheme.surfaceContainerLow
+          : null,
+      shape: withStyle
+          ? const RoundedRectangleBorder(
+              borderRadius: AppBorderRadius.mediumBorderRadius,
+            )
+          : null,
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

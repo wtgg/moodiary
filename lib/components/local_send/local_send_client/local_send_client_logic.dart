@@ -135,8 +135,9 @@ class LocalSendClientLogic extends GetxController {
     formData.fields.add(MapEntry('diary', jsonEncode(diary.toJson())));
     // 如果有分类，把分类名字带过去
     if (diary.categoryId != null) {
-      final categoryName =
-          IsarUtil.getCategoryName(diary.categoryId!)!.categoryName;
+      final categoryName = IsarUtil.getCategoryName(
+        diary.categoryId!,
+      )!.categoryName;
       formData.fields.add(MapEntry('categoryName', categoryName));
     }
     // 同步添加图片文件

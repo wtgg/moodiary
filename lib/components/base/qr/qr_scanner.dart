@@ -264,12 +264,11 @@ class _CornerBorderPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint =
-        Paint()
-          ..color = color
-          ..strokeWidth = strokeWidth
-          ..style = PaintingStyle.stroke
-          ..strokeCap = StrokeCap.round;
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = strokeWidth
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
 
     final path = Path();
 
@@ -311,10 +310,9 @@ class _ScannerOverlayPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint =
-        Paint()
-          ..color = Colors.black54
-          ..style = PaintingStyle.fill;
+    final paint = Paint()
+      ..color = Colors.black54
+      ..style = PaintingStyle.fill;
 
     final outer = Path()..addRect(Rect.fromLTWH(0, 0, size.width, size.height));
 

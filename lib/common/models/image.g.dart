@@ -7,14 +7,12 @@ part of 'image.dart';
 // **************************************************************************
 
 _BingImage _$BingImageFromJson(Map<String, dynamic> json) => _BingImage(
-  images:
-      (json['images'] as List<dynamic>?)
-          ?.map((e) => Images.fromJson(e as Map<String, dynamic>))
-          .toList(),
-  tooltips:
-      json['tooltips'] == null
-          ? null
-          : Tooltips.fromJson(json['tooltips'] as Map<String, dynamic>),
+  images: (json['images'] as List<dynamic>?)
+      ?.map((e) => Images.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  tooltips: json['tooltips'] == null
+      ? null
+      : Tooltips.fromJson(json['tooltips'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$BingImageToJson(_BingImage instance) =>

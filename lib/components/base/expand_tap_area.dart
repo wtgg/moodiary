@@ -121,17 +121,15 @@ class _ExpandTapRenderBox extends RenderBox
       size.width + tapPadding.horizontal,
       size.height + tapPadding.vertical,
     );
-    final Paint paint =
-        Paint()
-          ..style = PaintingStyle.fill
-          ..strokeWidth = 1.0
-          ..color = debugPaintExpandAreaColor;
+    final Paint paint = Paint()
+      ..style = PaintingStyle.fill
+      ..strokeWidth = 1.0
+      ..color = debugPaintExpandAreaColor;
 
-    final Paint paint2 =
-        Paint()
-          ..style = PaintingStyle.fill
-          ..strokeWidth = 1.0
-          ..color = debugPaintClipAreaColor;
+    final Paint paint2 = Paint()
+      ..style = PaintingStyle.fill
+      ..strokeWidth = 1.0
+      ..color = debugPaintClipAreaColor;
     context.canvas.drawRect(paintRect, paint);
     context.canvas.drawRect(paintRect.intersect(parentRect), paint2);
   }

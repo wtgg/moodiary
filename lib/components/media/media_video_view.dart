@@ -21,11 +21,10 @@ class MediaVideoComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 将视频路径转换为缩略图路径
-    final thumbnailList =
-        videoList.map((e) {
-          final id = e.split('video-')[1].split('.')[0];
-          return '${dirname(e)}/thumbnail-$id.jpeg';
-        }).toList();
+    final thumbnailList = videoList.map((e) {
+      final id = e.split('video-')[1].split('.')[0];
+      return '${dirname(e)}/thumbnail-$id.jpeg';
+    }).toList();
     final heroPrefix = const Uuid().v4();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

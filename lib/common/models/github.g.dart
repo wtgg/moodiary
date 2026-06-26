@@ -13,10 +13,9 @@ _GithubRelease _$GithubReleaseFromJson(Map<String, dynamic> json) =>
       uploadUrl: json['upload_url'] as String?,
       htmlUrl: json['html_url'] as String?,
       id: (json['id'] as num?)?.toInt(),
-      author:
-          json['author'] == null
-              ? null
-              : Author.fromJson(json['author'] as Map<String, dynamic>),
+      author: json['author'] == null
+          ? null
+          : Author.fromJson(json['author'] as Map<String, dynamic>),
       nodeId: json['node_id'] as String?,
       tagName: json['tag_name'] as String?,
       targetCommitish: json['target_commitish'] as String?,
@@ -25,10 +24,9 @@ _GithubRelease _$GithubReleaseFromJson(Map<String, dynamic> json) =>
       prerelease: json['prerelease'] as bool?,
       createdAt: json['created_at'] as String?,
       publishedAt: json['published_at'] as String?,
-      assets:
-          (json['assets'] as List<dynamic>?)
-              ?.map((e) => Assets.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      assets: (json['assets'] as List<dynamic>?)
+          ?.map((e) => Assets.fromJson(e as Map<String, dynamic>))
+          .toList(),
       tarballUrl: json['tarball_url'] as String?,
       zipballUrl: json['zipball_url'] as String?,
       body: json['body'] as String?,
@@ -62,10 +60,9 @@ _Assets _$AssetsFromJson(Map<String, dynamic> json) => _Assets(
   nodeId: json['node_id'] as String?,
   name: json['name'] as String?,
   label: json['label'],
-  uploader:
-      json['uploader'] == null
-          ? null
-          : Uploader.fromJson(json['uploader'] as Map<String, dynamic>),
+  uploader: json['uploader'] == null
+      ? null
+      : Uploader.fromJson(json['uploader'] as Map<String, dynamic>),
   contentType: json['content_type'] as String?,
   state: json['state'] as String?,
   size: (json['size'] as num?)?.toInt(),

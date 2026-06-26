@@ -26,6 +26,12 @@ import 'package:uuid/uuid.dart';
 class IsarUtil {
   static late final Isar _isar;
 
+  /// 公开 Isar 实例访问器(P1.3 新增).
+  /// NativeIsarStore.watchAllDiaries() 需要它来订阅
+  /// `isar.diarys.watchLazy()` 等监听器.
+  /// 注意:必须在 initIsar() 之后调用,否则会 LateInitializationError.
+  static Isar get instance => _isar;
+
   static final _schemas = [DiarySchema, CategorySchema, FontSchema];
 
   static Future<void> initIsar() async {
@@ -41,10 +47,12 @@ class IsarUtil {
       directory: path,
       name: 'old',
     );
-    final List<Diary> oldDiaryList =
-        await oldIsar.diarys.where().findAllAsync();
-    final List<Category> oldCategoryList =
-        await oldIsar.categorys.where().findAllAsync();
+    final List<Diary> oldDiaryList = await oldIsar.diarys
+        .where()
+        .findAllAsync();
+    final List<Category> oldCategoryList = await oldIsar.categorys
+        .where()
+        .findAllAsync();
     final List<Font> oldFontList = await oldIsar.fonts.where().findAllAsync();
 
     await _isar.writeAsync((isar) {
@@ -220,20 +228,19 @@ class IsarUtil {
     );
 
     for (final word in queryList) {
-      final matches =
-          await _isar.diarys
-              .where()
-              .showEqualTo(true)
-              .tokenizerElementMatches(word, caseSensitive: false)
-              .or()
-              .titleContains(word, caseSensitive: false)
-              .findAllAsync();
+      final matches = await _isar.diarys
+          .where()
+          .showEqualTo(true)
+          .tokenizerElementMatches(word, caseSensitive: false)
+          .or()
+          .titleContains(word, caseSensitive: false)
+          .findAllAsync();
       results.addAll(matches);
     }
 
     // 按时间降序排序
-    final List<Diary> sortedResults =
-        results.toList()..sort((a, b) => b.time.compareTo(a.time));
+    final List<Diary> sortedResults = results.toList()
+      ..sort((a, b) => b.time.compareTo(a.time));
 
     return sortedResults;
   }
@@ -269,11 +276,10 @@ class IsarUtil {
   static Future<bool> insertACategory(Category category) async {
     return await _isar.writeAsync((isar) {
       // 查询数据库中是否有同名但 ID 不同的分类
-      final existingCategory =
-          isar.categorys
-              .where()
-              .categoryNameEqualTo(category.categoryName)
-              .findFirst();
+      final existingCategory = isar.categorys
+          .where()
+          .categoryNameEqualTo(category.categoryName)
+          .findFirst();
       if (existingCategory != null && existingCategory.id != category.id) {
         // 如果同名但 ID 不同，则修改分类名称并添加随机后缀
         category.categoryName =
@@ -292,11 +298,10 @@ class IsarUtil {
   static Future<bool> updateACategory(Category category) async {
     return await _isar.writeAsync((isar) {
       // 查询数据库中是否有同名但 ID 不同的分类
-      final existingCategory =
-          isar.categorys
-              .where()
-              .categoryNameEqualTo(category.categoryName)
-              .findFirst();
+      final existingCategory = isar.categorys
+          .where()
+          .categoryNameEqualTo(category.categoryName)
+          .findFirst();
       if (existingCategory != null && existingCategory.id != category.id) {
         // 如果同名但 ID 不同，则修改分类名称并添加随机后缀
         category.categoryName =
@@ -467,8 +472,8 @@ class IsarUtil {
           topK: BigInt.from(5),
           allowedPos: [],
         );
-        final sortByWeight =
-            keywords..sort((a, b) => b.weight.compareTo(a.weight));
+        final sortByWeight = keywords
+          ..sort((a, b) => b.weight.compareTo(a.weight));
         final sortedKeywords = sortByWeight.map((e) => e.keyword).toList();
         diary.keywords = sortedKeywords;
         diary.contentText = newContent;
@@ -557,12 +562,11 @@ class IsarUtil {
     /// 要满足以下条件
     /// 1. 有定位坐标
     /// 2. show
-    final diaries =
-        await _isar.diarys
-            .where()
-            .showEqualTo(true)
-            .positionIsNotEmpty()
-            .findAllAsync();
+    final diaries = await _isar.diarys
+        .where()
+        .showEqualTo(true)
+        .positionIsNotEmpty()
+        .findAllAsync();
     for (final diary in diaries) {
       res.add(
         DiaryMapItem(

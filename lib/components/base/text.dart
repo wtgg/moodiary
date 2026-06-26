@@ -56,27 +56,27 @@ class AdaptiveText extends StatelessWidget {
         )..layout(maxWidth: maxWidth ?? constraints.maxWidth);
         return textPainter.didExceedMaxLines
             ? SizedBox(
-              height: textPainter.height,
-              width: maxWidth ?? constraints.maxWidth,
-              child: Marquee(
-                text: text,
-                velocity: 20,
-                blankSpace: 20,
-                textScaler: textScaler,
-                pauseAfterRound: const Duration(seconds: 1),
-                accelerationDuration: const Duration(seconds: 1),
-                accelerationCurve: Curves.linear,
-                decelerationDuration: const Duration(milliseconds: 300),
-                decelerationCurve: Curves.easeOut,
-                style: textStyle,
-              ),
-            )
+                height: textPainter.height,
+                width: maxWidth ?? constraints.maxWidth,
+                child: Marquee(
+                  text: text,
+                  velocity: 20,
+                  blankSpace: 20,
+                  textScaler: textScaler,
+                  pauseAfterRound: const Duration(seconds: 1),
+                  accelerationDuration: const Duration(seconds: 1),
+                  accelerationCurve: Curves.linear,
+                  decelerationDuration: const Duration(milliseconds: 300),
+                  decelerationCurve: Curves.easeOut,
+                  style: textStyle,
+                ),
+              )
             : Text(
-              text,
-              style: textStyle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            );
+                text,
+                style: textStyle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              );
       },
     );
   }
@@ -274,10 +274,9 @@ class AnimatedText extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 300),
-      child:
-          isFetching
-              ? Text(placeholder, key: const ValueKey('empty'), style: style)
-              : Text(text, key: const ValueKey('text'), style: style),
+      child: isFetching
+          ? Text(placeholder, key: const ValueKey('empty'), style: style)
+          : Text(text, key: const ValueKey('text'), style: style),
     );
   }
 }

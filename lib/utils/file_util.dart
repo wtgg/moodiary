@@ -269,11 +269,10 @@ class FileUtil {
       List<String> newFiles,
       String type,
     ) async {
-      final tasks =
-          oldFiles
-              .where((file) => !newFiles.contains(file))
-              .map((file) => deleteFile(getRealPath(type, file)))
-              .toList();
+      final tasks = oldFiles
+          .where((file) => !newFiles.contains(file))
+          .map((file) => deleteFile(getRealPath(type, file)))
+          .toList();
       await Future.wait(tasks);
     }
 
@@ -290,12 +289,15 @@ class FileUtil {
       directory: dir,
     );
     // 获取各类型的所有文件路径并转换为Set以提高查找效率
-    final imageFiles =
-        (await FileUtil.getDirFileName(MediaType.image.value)).toSet();
-    final audioFiles =
-        (await FileUtil.getDirFileName(MediaType.audio.value)).toSet();
-    final videoFiles =
-        (await FileUtil.getDirFileName(MediaType.video.value)).toSet();
+    final imageFiles = (await FileUtil.getDirFileName(
+      MediaType.image.value,
+    )).toSet();
+    final audioFiles = (await FileUtil.getDirFileName(
+      MediaType.audio.value,
+    )).toSet();
+    final videoFiles = (await FileUtil.getDirFileName(
+      MediaType.video.value,
+    )).toSet();
 
     // 用于存储日记中引用的文件名的Set
     final usedImages = <String>{};

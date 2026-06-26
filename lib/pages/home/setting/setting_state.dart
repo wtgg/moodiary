@@ -24,13 +24,12 @@ class SettingState {
 
   RxString userKey = ''.obs;
 
-  Rx<Language> language =
-      Language.values
-          .firstWhere(
-            (e) => e.languageCode == PrefUtil.getValue<String>('language')!,
-            orElse: () => Language.system,
-          )
-          .obs;
+  Rx<Language> language = Language.values
+      .firstWhere(
+        (e) => e.languageCode == PrefUtil.getValue<String>('language')!,
+        orElse: () => Language.system,
+      )
+      .obs;
 
   SettingState() {
     fontTheme = PrefUtil.getValue<int>('fontTheme')!.obs;

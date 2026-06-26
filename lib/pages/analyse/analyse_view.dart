@@ -33,88 +33,87 @@ class AnalysePage extends StatelessWidget {
           padding: const EdgeInsets.all(32.0),
           child: AspectRatio(
             aspectRatio: 1.0,
-            child:
-                itemList.isNotEmpty
-                    ? BarChart(
-                      BarChartData(
-                        alignment: BarChartAlignment.spaceAround,
-                        borderData: FlBorderData(
-                          show: true,
-                          border: Border.symmetric(
-                            horizontal: BorderSide(
-                              color: context.theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.6),
-                            ),
-                          ),
-                        ),
-                        titlesData: FlTitlesData(
-                          leftTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              interval: 1.0,
-                              getTitlesWidget: (value, meta) {
-                                return Text(value.toInt().toString());
-                              },
-                            ),
-                          ),
-                          bottomTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              getTitlesWidget: (value, meta) {
-                                return SideTitleWidget(
-                                  meta: meta,
-                                  child: Icon(iconMap[itemList[value.toInt()]]),
-                                );
-                              },
-                            ),
-                          ),
-                          topTitles: const AxisTitles(),
-                          rightTitles: const AxisTitles(),
-                        ),
-                        gridData: FlGridData(
-                          show: true,
-                          drawVerticalLine: false,
-                          checkToShowHorizontalLine: (value) {
-                            return value.toInt() == value;
-                          },
-                          getDrawingHorizontalLine: (value) {
-                            return FlLine(
-                              color: context.theme.colorScheme.onSurface
-                                  .withAlpha((255 * 0.2).toInt()),
-                              strokeWidth: 1,
-                            );
-                          },
-                        ),
-                        barGroups: List.generate(
-                          itemList.length,
-                          (index) => BarChartGroupData(
-                            x: index,
-                            barRods: [
-                              BarChartRodData(
-                                fromY: 0,
-                                toY: countMap[itemList[index]]!.toDouble(),
-                                color: context.theme.colorScheme.primary,
-                              ),
-                            ],
+            child: itemList.isNotEmpty
+                ? BarChart(
+                    BarChartData(
+                      alignment: BarChartAlignment.spaceAround,
+                      borderData: FlBorderData(
+                        show: true,
+                        border: Border.symmetric(
+                          horizontal: BorderSide(
+                            color: context.theme.colorScheme.onSurface
+                                .withValues(alpha: 0.6),
                           ),
                         ),
                       ),
-                    )
-                    : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (state.finished) ...[
-                          Text(
-                            '暂无数据',
-                            style: context.textTheme.titleLarge!.copyWith(
-                              color: context.theme.colorScheme.onSurface,
-                            ),
+                      titlesData: FlTitlesData(
+                        leftTitles: AxisTitles(
+                          sideTitles: SideTitles(
+                            showTitles: true,
+                            interval: 1.0,
+                            getTitlesWidget: (value, meta) {
+                              return Text(value.toInt().toString());
+                            },
                           ),
-                        ] else ...[
-                          const CircularProgressIndicator(),
-                        ],
-                      ],
+                        ),
+                        bottomTitles: AxisTitles(
+                          sideTitles: SideTitles(
+                            showTitles: true,
+                            getTitlesWidget: (value, meta) {
+                              return SideTitleWidget(
+                                meta: meta,
+                                child: Icon(iconMap[itemList[value.toInt()]]),
+                              );
+                            },
+                          ),
+                        ),
+                        topTitles: const AxisTitles(),
+                        rightTitles: const AxisTitles(),
+                      ),
+                      gridData: FlGridData(
+                        show: true,
+                        drawVerticalLine: false,
+                        checkToShowHorizontalLine: (value) {
+                          return value.toInt() == value;
+                        },
+                        getDrawingHorizontalLine: (value) {
+                          return FlLine(
+                            color: context.theme.colorScheme.onSurface
+                                .withAlpha((255 * 0.2).toInt()),
+                            strokeWidth: 1,
+                          );
+                        },
+                      ),
+                      barGroups: List.generate(
+                        itemList.length,
+                        (index) => BarChartGroupData(
+                          x: index,
+                          barRods: [
+                            BarChartRodData(
+                              fromY: 0,
+                              toY: countMap[itemList[index]]!.toDouble(),
+                              color: context.theme.colorScheme.primary,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (state.finished) ...[
+                        Text(
+                          '暂无数据',
+                          style: context.textTheme.titleLarge!.copyWith(
+                            color: context.theme.colorScheme.onSurface,
+                          ),
+                        ),
+                      ] else ...[
+                        const CircularProgressIndicator(),
+                      ],
+                    ],
+                  ),
           ),
         ),
       );
@@ -127,38 +126,35 @@ class AnalysePage extends StatelessWidget {
           padding: const EdgeInsets.all(8.0),
           child: AspectRatio(
             aspectRatio: 1.0,
-            child:
-                itemList.isNotEmpty
-                    ? Center(
-                      child: SingleChildScrollView(
-                        child: Wrap(
-                          spacing: 8.0,
-                          runSpacing: 8.0,
-                          children: List.generate(state.moodList.length, (
-                            index,
-                          ) {
-                            return MoodIconComponent(
-                              value: state.moodList[index],
-                            );
-                          }),
-                        ),
+            child: itemList.isNotEmpty
+                ? Center(
+                    child: SingleChildScrollView(
+                      child: Wrap(
+                        spacing: 8.0,
+                        runSpacing: 8.0,
+                        children: List.generate(state.moodList.length, (index) {
+                          return MoodIconComponent(
+                            value: state.moodList[index],
+                          );
+                        }),
                       ),
-                    )
-                    : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (state.finished) ...[
-                          Text(
-                            '暂无数据',
-                            style: context.textTheme.titleLarge!.copyWith(
-                              color: context.theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ] else ...[
-                          const CircularProgressIndicator(),
-                        ],
-                      ],
                     ),
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (state.finished) ...[
+                        Text(
+                          '暂无数据',
+                          style: context.textTheme.titleLarge!.copyWith(
+                            color: context.theme.colorScheme.onSurface,
+                          ),
+                        ),
+                      ] else ...[
+                        const CircularProgressIndicator(),
+                      ],
+                    ],
+                  ),
           ),
         ),
       );

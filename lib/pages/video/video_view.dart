@@ -60,8 +60,8 @@ class VideoPage extends StatelessWidget {
                     return state.isInitialized.value
                         ? Chewie(controller: logic.chewieController)
                         : const Center(
-                          child: MoodiaryLoading(color: Colors.white70),
-                        );
+                            child: MoodiaryLoading(color: Colors.white70),
+                          );
                   }),
                 ),
                 Positioned(

@@ -48,25 +48,25 @@ class WindowButtons extends StatelessWidget {
               builder: (context, setState) {
                 return isMaximized
                     ? RestoreWindowButton(
-                      colors: primaryButtonColors,
-                      animate: true,
-                      onPressed: () {
-                        appWindow.maximizeOrRestore();
-                        setState(() {
-                          isMaximized = !isMaximized;
-                        });
-                      },
-                    )
+                        colors: primaryButtonColors,
+                        animate: true,
+                        onPressed: () {
+                          appWindow.maximizeOrRestore();
+                          setState(() {
+                            isMaximized = !isMaximized;
+                          });
+                        },
+                      )
                     : MaximizeWindowButton(
-                      colors: primaryButtonColors,
-                      animate: true,
-                      onPressed: () {
-                        appWindow.maximizeOrRestore();
-                        setState(() {
-                          isMaximized = !isMaximized;
-                        });
-                      },
-                    );
+                        colors: primaryButtonColors,
+                        animate: true,
+                        onPressed: () {
+                          appWindow.maximizeOrRestore();
+                          setState(() {
+                            isMaximized = !isMaximized;
+                          });
+                        },
+                      );
               },
             ),
             CloseWindowButton(colors: closeButtonColors, animate: true),

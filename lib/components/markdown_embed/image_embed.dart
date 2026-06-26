@@ -17,8 +17,9 @@ class MarkdownImageEmbed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final imagePath =
-        isEdit ? imageName : FileUtil.getRealPath('image', imageName);
+    final imagePath = isEdit
+        ? imageName
+        : FileUtil.getRealPath('image', imageName);
     final heroPrefix = const Uuid().v4();
     final image = MoodiaryImage(
       imagePath: imagePath,

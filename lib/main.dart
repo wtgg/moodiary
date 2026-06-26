@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:bitsdojo_window/bitsdojo_window.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
@@ -20,8 +21,8 @@ import 'package:moodiary/config/env.dart';
 import 'package:moodiary/l10n/app_localizations.dart';
 import 'package:moodiary/l10n/l10n.dart';
 import 'package:moodiary/persistence/hive.dart';
-import 'package:moodiary/persistence/isar.dart';
 import 'package:moodiary/persistence/pref.dart';
+import 'package:moodiary/platform/platform.dart' as platform;
 import 'package:moodiary/router/app_pages.dart';
 import 'package:moodiary/router/app_routes.dart';
 import 'package:moodiary/src/rust/frb_generated.dart';
@@ -33,20 +34,32 @@ import 'package:moodiary/utils/webdav_util.dart';
 Future<void> _initSystem() async {
   WidgetsFlutterBinding.ensureInitialized();
   await PrefUtil.initPref();
-  await IsarUtil.initIsar();
+  // P1.3: 用 PlatformBootstrap.init() 替代原生 IsarUtil.initIsar().
+  // - IO: 走 IsarUtil.initIsar()(委托给 lib/persistence/isar.dart)
+  // - Web: 走 WebIsarStore.init()(基于 hive_ce + TypeAdapter)
+  await platform.PlatformBootstrap.init();
   await HiveUtil().init();
-  unawaited(RustLib.init());
+  // P1.3: Web 端不引入 Rust 依赖(frb_generated 在 Web 上不可用).
+  if (!kIsWeb) {
+    unawaited(RustLib.init());
+  }
   unawaited(_platFormOption());
   WebDavUtil().initWebDav();
   await ThemeUtil().buildTheme();
-  fvp.registerWith();
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      systemNavigationBarColor: Colors.transparent,
-      systemNavigationBarContrastEnforced: false,
-    ),
-  );
+  if (!kIsWeb) {
+    // fvp(原生视频后端)在 Web 上未注册,仅在 IO 平台调用.
+    fvp.registerWith();
+  }
+  // P1.3: Web 端不存在 SystemChrome(浏览器无 system UI 覆盖概念).
+  if (!kIsWeb) {
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        systemNavigationBarColor: Colors.transparent,
+        systemNavigationBarContrastEnforced: false,
+      ),
+    );
+  }
 }
 
 Future<Locale> _findLanguage() async {
@@ -56,10 +69,9 @@ Future<Locale> _findLanguage() async {
   );
   if (language == Language.system) {
     final systemLocale = await findSystemLocale();
-    final systemLanguageCode =
-        systemLocale.contains('_')
-            ? systemLocale.split('_').first
-            : systemLocale;
+    final systemLanguageCode = systemLocale.contains('_')
+        ? systemLocale.split('_').first
+        : systemLocale;
     language = Language.values.firstWhere(
       (e) => e.languageCode == systemLanguageCode,
       orElse: () => Language.english,

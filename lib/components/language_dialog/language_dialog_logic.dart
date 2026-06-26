@@ -15,10 +15,9 @@ class LanguageDialogLogic extends GetxController {
     final originLanguage = language;
     if (language == Language.system) {
       final systemLocale = await findSystemLocale();
-      final systemLanguageCode =
-          systemLocale.contains('_')
-              ? systemLocale.split('_').first
-              : systemLocale;
+      final systemLanguageCode = systemLocale.contains('_')
+          ? systemLocale.split('_').first
+          : systemLocale;
       language = Language.values.firstWhere(
         (e) => e.languageCode == systemLanguageCode,
         orElse: () => Language.english,

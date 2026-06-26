@@ -15,12 +15,11 @@ class WaveFormPainter extends CustomPainter {
     required this.barWidth,
     required this.spaceWidth,
     this.color = Colors.white,
-  }) : _paint =
-           Paint()
-             ..color = color
-             ..strokeCap = StrokeCap.round
-             ..strokeWidth = barWidth
-             ..style = PaintingStyle.fill;
+  }) : _paint = Paint()
+         ..color = color
+         ..strokeCap = StrokeCap.round
+         ..strokeWidth = barWidth
+         ..style = PaintingStyle.fill;
 
   @override
   void paint(Canvas canvas, Size size) {

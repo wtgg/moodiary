@@ -110,32 +110,30 @@ class _ImagesViewState extends State<ImagesView> {
                 shape: const StadiumBorder(side: BorderSide.none),
                 color: colorScheme.surfaceContainer.withAlpha(100),
               ),
-              padding:
-                  imageName.length > 9
-                      ? const EdgeInsets.fromLTRB(6.0, 2.0, 6.0, 2.0)
-                      : const EdgeInsets.all(2.0),
+              padding: imageName.length > 9
+                  ? const EdgeInsets.fromLTRB(6.0, 2.0, 6.0, 2.0)
+                  : const EdgeInsets.all(2.0),
               child: SmoothPageIndicator(
                 controller: _pageController,
                 count: imageName.length,
-                effect:
-                    imageName.length > 9
-                        ? ScrollingDotsEffect(
-                          activeDotColor: colorScheme.tertiary,
-                          dotColor: colorScheme.surfaceContainerLow.withAlpha(
-                            200,
-                          ),
-                          dotWidth: 8,
-                          dotHeight: 8,
-                          maxVisibleDots: 9,
-                        )
-                        : WormEffect(
-                          activeDotColor: colorScheme.tertiary,
-                          dotColor: colorScheme.surfaceContainerLow.withAlpha(
-                            200,
-                          ),
-                          dotWidth: 8,
-                          dotHeight: 8,
+                effect: imageName.length > 9
+                    ? ScrollingDotsEffect(
+                        activeDotColor: colorScheme.tertiary,
+                        dotColor: colorScheme.surfaceContainerLow.withAlpha(
+                          200,
                         ),
+                        dotWidth: 8,
+                        dotHeight: 8,
+                        maxVisibleDots: 9,
+                      )
+                    : WormEffect(
+                        activeDotColor: colorScheme.tertiary,
+                        dotColor: colorScheme.surfaceContainerLow.withAlpha(
+                          200,
+                        ),
+                        dotWidth: 8,
+                        dotHeight: 8,
+                      ),
                 onDotClicked: _jumpToPage,
               ),
             ),

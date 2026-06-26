@@ -33,16 +33,14 @@ Map<String, dynamic> _$MessageToJson(_Message instance) => <String, dynamic>{
 _HunyuanResponse _$HunyuanResponseFromJson(Map<String, dynamic> json) =>
     _HunyuanResponse(
       note: json['Note'] as String?,
-      choices:
-          (json['Choices'] as List<dynamic>?)
-              ?.map((e) => Choices.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      choices: (json['Choices'] as List<dynamic>?)
+          ?.map((e) => Choices.fromJson(e as Map<String, dynamic>))
+          .toList(),
       created: (json['Created'] as num?)?.toInt(),
       id: json['Id'] as String?,
-      usage:
-          json['Usage'] == null
-              ? null
-              : Usage.fromJson(json['Usage'] as Map<String, dynamic>),
+      usage: json['Usage'] == null
+          ? null
+          : Usage.fromJson(json['Usage'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$HunyuanResponseToJson(_HunyuanResponse instance) =>
@@ -68,10 +66,9 @@ Map<String, dynamic> _$UsageToJson(_Usage instance) => <String, dynamic>{
 
 _Choices _$ChoicesFromJson(Map<String, dynamic> json) => _Choices(
   finishReason: json['FinishReason'] as String?,
-  delta:
-      json['Delta'] == null
-          ? null
-          : Delta.fromJson(json['Delta'] as Map<String, dynamic>),
+  delta: json['Delta'] == null
+      ? null
+      : Delta.fromJson(json['Delta'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$ChoicesToJson(_Choices instance) => <String, dynamic>{

@@ -18,26 +18,24 @@ class SharePage extends StatelessWidget {
     final state = Bind.find<ShareLogic>().state;
 
     final imageColor = state.diary.imageColor;
-    final colorScheme =
-        imageColor != null
-            ? ColorScheme.fromSeed(
-              seedColor: Color(imageColor),
-              brightness: Theme.of(context).brightness,
-            )
-            : Theme.of(context).colorScheme;
+    final colorScheme = imageColor != null
+        ? ColorScheme.fromSeed(
+            seedColor: Color(imageColor),
+            brightness: Theme.of(context).brightness,
+          )
+        : Theme.of(context).colorScheme;
     const cardSize = 300.0;
     return GetBuilder<ShareLogic>(
       builder: (_) {
         return Theme(
-          data:
-              imageColor != null
-                  ? Theme.of(context).copyWith(
-                    colorScheme: ColorScheme.fromSeed(
-                      seedColor: Color(imageColor),
-                      brightness: Theme.of(context).brightness,
-                    ),
-                  )
-                  : Theme.of(context),
+          data: imageColor != null
+              ? Theme.of(context).copyWith(
+                  colorScheme: ColorScheme.fromSeed(
+                    seedColor: Color(imageColor),
+                    brightness: Theme.of(context).brightness,
+                  ),
+                )
+              : Theme.of(context),
           child: Scaffold(
             backgroundColor: colorScheme.surface,
             appBar: AppBar(title: Text(context.l10n.shareTitle)),
@@ -108,10 +106,7 @@ class SharePage extends StatelessWidget {
                                   value: state.diary.mood,
                                   width:
                                       (context.textTheme.titleSmall!.fontSize! *
-                                          context
-                                              .textTheme
-                                              .titleSmall!
-                                              .height!),
+                                      context.textTheme.titleSmall!.height!),
                                 ),
                                 if (state.diary.weather.isNotEmpty) ...[
                                   const SizedBox(

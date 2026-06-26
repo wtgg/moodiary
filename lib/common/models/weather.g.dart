@@ -11,14 +11,12 @@ _WeatherResponse _$WeatherResponseFromJson(Map<String, dynamic> json) =>
       code: json['code'] as String?,
       updateTime: json['updateTime'] as String?,
       fxLink: json['fxLink'] as String?,
-      now:
-          json['now'] == null
-              ? null
-              : Now.fromJson(json['now'] as Map<String, dynamic>),
-      refer:
-          json['refer'] == null
-              ? null
-              : Refer.fromJson(json['refer'] as Map<String, dynamic>),
+      now: json['now'] == null
+          ? null
+          : Now.fromJson(json['now'] as Map<String, dynamic>),
+      refer: json['refer'] == null
+          ? null
+          : Refer.fromJson(json['refer'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$WeatherResponseToJson(_WeatherResponse instance) =>
@@ -31,10 +29,12 @@ Map<String, dynamic> _$WeatherResponseToJson(_WeatherResponse instance) =>
     };
 
 _Refer _$ReferFromJson(Map<String, dynamic> json) => _Refer(
-  sources:
-      (json['sources'] as List<dynamic>?)?.map((e) => e as String).toList(),
-  license:
-      (json['license'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  sources: (json['sources'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+  license: (json['license'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
 );
 
 Map<String, dynamic> _$ReferToJson(_Refer instance) => <String, dynamic>{

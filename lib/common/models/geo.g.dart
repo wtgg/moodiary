@@ -8,14 +8,12 @@ part of 'geo.dart';
 
 _GeoResponse _$GeoResponseFromJson(Map<String, dynamic> json) => _GeoResponse(
   code: json['code'] as String?,
-  location:
-      (json['location'] as List<dynamic>?)
-          ?.map((e) => Location.fromJson(e as Map<String, dynamic>))
-          .toList(),
-  refer:
-      json['refer'] == null
-          ? null
-          : Refer.fromJson(json['refer'] as Map<String, dynamic>),
+  location: (json['location'] as List<dynamic>?)
+      ?.map((e) => Location.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  refer: json['refer'] == null
+      ? null
+      : Refer.fromJson(json['refer'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$GeoResponseToJson(_GeoResponse instance) =>
@@ -26,10 +24,12 @@ Map<String, dynamic> _$GeoResponseToJson(_GeoResponse instance) =>
     };
 
 _Refer _$ReferFromJson(Map<String, dynamic> json) => _Refer(
-  sources:
-      (json['sources'] as List<dynamic>?)?.map((e) => e as String).toList(),
-  license:
-      (json['license'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  sources: (json['sources'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+  license: (json['license'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
 );
 
 Map<String, dynamic> _$ReferToJson(_Refer instance) => <String, dynamic>{

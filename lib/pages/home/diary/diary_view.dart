@@ -181,28 +181,28 @@ class DiaryPage extends StatelessWidget {
                     Obx(() {
                       return WebDavUtil().syncingDiaries.isNotEmpty
                           ? _buildSyncingButton(
-                            context: context,
-                            onTap: () {
-                              showFloatingModalBottomSheet(
-                                context: context,
-                                builder: (context) {
-                                  return const SyncDashBoardComponent();
-                                },
-                              );
-                            },
-                          )
+                              context: context,
+                              onTap: () {
+                                showFloatingModalBottomSheet(
+                                  context: context,
+                                  builder: (context) {
+                                    return const SyncDashBoardComponent();
+                                  },
+                                );
+                              },
+                            )
                           : IconButton(
-                            onPressed: () {
-                              showFloatingModalBottomSheet(
-                                context: context,
-                                builder: (context) {
-                                  return const SyncDashBoardComponent();
-                                },
-                              );
-                            },
-                            tooltip: context.l10n.dataSync,
-                            icon: const Icon(Icons.cloud_sync_rounded),
-                          );
+                              onPressed: () {
+                                showFloatingModalBottomSheet(
+                                  context: context,
+                                  builder: (context) {
+                                    return const SyncDashBoardComponent();
+                                  },
+                                );
+                              },
+                              tooltip: context.l10n.dataSync,
+                              icon: const Icon(Icons.cloud_sync_rounded),
+                            );
                     }),
                     IconButton(
                       onPressed: () {

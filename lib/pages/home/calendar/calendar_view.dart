@@ -96,49 +96,48 @@ class CalendarPage extends StatelessWidget {
                   hideYearPickerDividers: true,
                   useAbbrLabelForMonthModePicker: true,
                   allowSameValueSelection: true,
-                  dayBuilder: ({
-                    required DateTime date,
-                    TextStyle? textStyle,
-                    BoxDecoration? decoration,
-                    bool? isSelected,
-                    bool? isDisabled,
-                    bool? isToday,
-                  }) {
-                    final contains = dateWithDiaryList.contains(date);
-                    final bgColor =
-                        contains
+                  dayBuilder:
+                      ({
+                        required DateTime date,
+                        TextStyle? textStyle,
+                        BoxDecoration? decoration,
+                        bool? isSelected,
+                        bool? isDisabled,
+                        bool? isToday,
+                      }) {
+                        final contains = dateWithDiaryList.contains(date);
+                        final bgColor = contains
                             ? Color.lerp(
-                              context.theme.colorScheme.surfaceContainer,
-                              context.theme.colorScheme.primary,
-                              getDayColor(count: dateCountMap[date] ?? 0),
-                            )
+                                context.theme.colorScheme.surfaceContainer,
+                                context.theme.colorScheme.primary,
+                                getDayColor(count: dateCountMap[date] ?? 0),
+                              )
                             : null;
-                    return Padding(
-                      padding: const EdgeInsets.all(2.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: bgColor,
-                        ),
-                        child: Center(
-                          child: Text(
-                            date.day.toString(),
-                            style: textStyle?.copyWith(
-                              color:
-                                  contains
+                        return Padding(
+                          padding: const EdgeInsets.all(2.0),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: bgColor,
+                            ),
+                            child: Center(
+                              child: Text(
+                                date.day.toString(),
+                                style: textStyle?.copyWith(
+                                  color: contains
                                       ? ThemeData.estimateBrightnessForColor(
-                                                bgColor!,
-                                              ) ==
-                                              Brightness.dark
-                                          ? Colors.white
-                                          : Colors.black
+                                                  bgColor!,
+                                                ) ==
+                                                Brightness.dark
+                                            ? Colors.white
+                                            : Colors.black
                                       : null,
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                    );
-                  },
+                        );
+                      },
                   selectableDayPredicate: (DateTime date) {
                     return dateWithDiaryList.contains(date);
                   },
@@ -182,17 +181,17 @@ class CalendarPage extends StatelessWidget {
         return ScrollablePositionedList.builder(
           itemBuilder: (context, index) {
             return TimeLineComponent(
-              actionColor:
-                  Color.lerp(
-                    AppColor.emoColorList.first,
-                    AppColor.emoColorList.last,
-                    state.currentMonthDiaryList[index].mood,
-                  )!,
+              actionColor: Color.lerp(
+                AppColor.emoColorList.first,
+                AppColor.emoColorList.last,
+                state.currentMonthDiaryList[index].mood,
+              )!,
               child: Padding(
                 padding: EdgeInsets.only(
                   top: index == 0 ? 0 : 4.0,
-                  bottom:
-                      index == state.currentMonthDiaryList.length - 1 ? 0 : 4.0,
+                  bottom: index == state.currentMonthDiaryList.length - 1
+                      ? 0
+                      : 4.0,
                 ),
                 child: CalendarDiaryCardComponent(
                   diary: state.currentMonthDiaryList[index],
@@ -218,12 +217,11 @@ class CalendarPage extends StatelessWidget {
       child: Obx(() {
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 300),
-          child:
-              state.isFetching.value
-                  ? const MoodiaryLoading()
-                  : (state.currentMonthDiaryList.isNotEmpty
-                      ? buildCardList()
-                      : Center(
+          child: state.isFetching.value
+              ? const MoodiaryLoading()
+              : (state.currentMonthDiaryList.isNotEmpty
+                    ? buildCardList()
+                    : Center(
                         key: const ValueKey('empty'),
                         child: FaIcon(
                           FontAwesomeIcons.boxOpen,
@@ -241,22 +239,24 @@ class CalendarPage extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.all(8.0),
           child: SafeArea(
-            child:
-                size.width > 600
-                    ? Row(
-                      spacing: 8.0,
-                      children: [
-                        Expanded(child: diaryBody),
-                        Align(
-                          alignment: Alignment.topCenter,
-                          child: SizedBox(width: 320, child: calendar),
-                        ),
-                      ],
-                    )
-                    : Column(
-                      spacing: 8.0,
-                      children: [calendar, Expanded(child: diaryBody)],
-                    ),
+            child: size.width > 600
+                ? Row(
+                    spacing: 8.0,
+                    children: [
+                      Expanded(child: diaryBody),
+                      Align(
+                        alignment: Alignment.topCenter,
+                        child: SizedBox(width: 320, child: calendar),
+                      ),
+                    ],
+                  )
+                : Column(
+                    spacing: 8.0,
+                    children: [
+                      calendar,
+                      Expanded(child: diaryBody),
+                    ],
+                  ),
           ),
         );
       },

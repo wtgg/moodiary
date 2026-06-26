@@ -25,27 +25,30 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   });
 
   CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_AesEncryptionPtr =>
-      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAesEncryptionPtr;
-
-  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_FontReaderPtr =>
-      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFontReaderPtr;
+  get rust_arc_decrement_strong_count_AesEncryptionPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAesEncryptionPtr;
 
   CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_ImageCompressPtr =>
-      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerImageCompressPtr;
+  get rust_arc_decrement_strong_count_FontReaderPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFontReaderPtr;
 
-  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_JiebaRsPtr =>
-      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJiebaRsPtr;
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_ImageCompressPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerImageCompressPtr;
 
-  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_KeywordPtr =>
-      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeywordPtr;
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_JiebaRsPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJiebaRsPtr;
 
-  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_KmpPtr =>
-      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKmpPtr;
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_KeywordPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeywordPtr;
 
-  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_ZipPtr =>
-      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerZipPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_KmpPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKmpPtr;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_ZipPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerZipPtr;
 
   @protected
   AnyhowException dco_decode_AnyhowException(dynamic raw);

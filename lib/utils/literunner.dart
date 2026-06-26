@@ -183,14 +183,13 @@ class LiteRunner {
         tokens.add("[SEP]");
         segmentIds.add(1);
 
-        List<int> inputIds =
-            tokens
-                .map(
-                  (token) =>
-                      tokenizer.wordPieceTokenizer.vocab[token] ??
-                      tokenizer.wordPieceTokenizer.vocab["[UNK]"]!,
-                )
-                .toList();
+        List<int> inputIds = tokens
+            .map(
+              (token) =>
+                  tokenizer.wordPieceTokenizer.vocab[token] ??
+                  tokenizer.wordPieceTokenizer.vocab["[UNK]"]!,
+            )
+            .toList();
 
         // 创建 input_mask
         List<int> inputMask = List.filled(inputIds.length, 1, growable: true);

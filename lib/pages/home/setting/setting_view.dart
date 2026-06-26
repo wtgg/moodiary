@@ -316,14 +316,12 @@ class SettingPage extends StatelessWidget {
                         final res = await showOkCancelAlertDialog(
                           context: context,
                           title: context.l10n.settingLock,
-                          message:
-                              state.lock
-                                  ? context.l10n.settingLockResetLock
-                                  : context.l10n.settingLockChooseLockType,
-                          okLabel:
-                              state.lock
-                                  ? context.l10n.settingLockClose
-                                  : context.l10n.settingLockTypeNumber,
+                          message: state.lock
+                              ? context.l10n.settingLockResetLock
+                              : context.l10n.settingLockChooseLockType,
+                          okLabel: state.lock
+                              ? context.l10n.settingLockClose
+                              : context.l10n.settingLockTypeNumber,
                         );
                         if (res == OkCancelResult.ok && context.mounted) {
                           showFloatingModalBottomSheet(
@@ -396,12 +394,11 @@ class SettingPage extends StatelessWidget {
                   builder: (_) {
                     return AdaptiveSwitchListTile(
                       value: state.lockNow,
-                      onChanged:
-                          state.lock
-                              ? (value) {
-                                logic.lockNow(value);
-                              }
-                              : null,
+                      onChanged: state.lock
+                          ? (value) {
+                              logic.lockNow(value);
+                            }
+                          : null,
                       title: Text(context.l10n.settingLockNow),
                       subtitle: context.l10n.settingLockNowDes,
                       secondary: const Icon(Icons.lock_clock_rounded),

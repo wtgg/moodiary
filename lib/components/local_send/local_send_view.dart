@@ -215,9 +215,9 @@ class LocalSendComponent extends StatelessWidget {
     return isDashboard
         ? buildDashboard()
         : ExpansionTile(
-          leading: const Icon(Icons.wifi_tethering_rounded),
-          title: Text(context.l10n.backupSyncLANTransfer),
-          children: [buildCommon()],
-        );
+            leading: const Icon(Icons.wifi_tethering_rounded),
+            title: Text(context.l10n.backupSyncLANTransfer),
+            children: [buildCommon()],
+          );
   }
 }

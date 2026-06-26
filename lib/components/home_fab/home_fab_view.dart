@@ -98,8 +98,9 @@ class HomeFabComponent extends StatelessWidget {
         return index == 1
             ? baseOffset * index * animationValue
             : (baseOffset +
-                    (secondaryButtonHeight + mainButtonSpacing) * (index - 1)) *
-                animationValue;
+                      (secondaryButtonHeight + mainButtonSpacing) *
+                          (index - 1)) *
+                  animationValue;
       }
 
       final button = [
@@ -203,19 +204,18 @@ class HomeFabComponent extends StatelessWidget {
                   context.theme.colorScheme.surfaceContainerHighest,
                   animation.value,
                 ),
-                shadows:
-                    showShadow
-                        ? [
-                          BoxShadow(
-                            color: context.theme.colorScheme.shadow.withAlpha(
-                              (255 * 0.1).toInt(),
-                            ),
-                            offset: const Offset(0, 2),
-                            blurRadius: 2,
-                            spreadRadius: 2,
+                shadows: showShadow
+                    ? [
+                        BoxShadow(
+                          color: context.theme.colorScheme.shadow.withAlpha(
+                            (255 * 0.1).toInt(),
                           ),
-                        ]
-                        : null,
+                          offset: const Offset(0, 2),
+                          blurRadius: 2,
+                          spreadRadius: 2,
+                        ),
+                      ]
+                    : null,
               ),
               child: Transform.rotate(
                 angle: 3 * pi / 4 * animation.value,

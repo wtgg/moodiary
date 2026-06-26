@@ -30,10 +30,9 @@ class ImageEmbedBuilder extends EmbedBuilder {
   Widget build(BuildContext context, EmbedContext embedContext) {
     final imageEmbed = ImageBlockEmbed(embedContext.node.value.data);
     // 从数据构造 ImageBlockEmbed
-    final imagePath =
-        isEdit
-            ? imageEmbed.name
-            : FileUtil.getRealPath('image', imageEmbed.name);
+    final imagePath = isEdit
+        ? imageEmbed.name
+        : FileUtil.getRealPath('image', imageEmbed.name);
     final image = MoodiaryImage(
       imagePath: imagePath,
       size: 300,

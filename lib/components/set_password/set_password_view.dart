@@ -14,7 +14,7 @@ class SetPasswordComponent extends StatelessWidget {
 
     final buttonSize =
         (context.textTheme.displayLarge!.fontSize! *
-            context.textTheme.displayLarge!.height!);
+        context.textTheme.displayLarge!.height!);
     Widget buildNumButton(String num) {
       return Ink(
         decoration: BoxDecoration(

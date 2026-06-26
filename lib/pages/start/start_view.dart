@@ -63,11 +63,10 @@ class StartPage extends StatelessWidget {
                         color: context.theme.colorScheme.primary,
                         fontWeight: FontWeight.bold,
                       ),
-                      recognizer:
-                          TapGestureRecognizer()
-                            ..onTap = () {
-                              logic.toPrivacy();
-                            },
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          logic.toPrivacy();
+                        },
                     ),
                     TextSpan(text: context.l10n.welcome3),
                     TextSpan(
@@ -76,11 +75,10 @@ class StartPage extends StatelessWidget {
                         color: context.theme.colorScheme.primary,
                         fontWeight: FontWeight.bold,
                       ),
-                      recognizer:
-                          TapGestureRecognizer()
-                            ..onTap = () {
-                              logic.toAgreement();
-                            },
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          logic.toAgreement();
+                        },
                     ),
                     TextSpan(text: context.l10n.welcome5),
                   ],

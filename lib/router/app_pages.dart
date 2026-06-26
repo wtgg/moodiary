@@ -199,7 +199,10 @@ class MoodiaryGetPage extends GetPage {
              return body;
            } else {
              return Column(
-               children: [const WindowsBar(), Expanded(child: body)],
+               children: [
+                 const WindowsBar(),
+                 Expanded(child: body),
+               ],
              );
            }
          },
@@ -232,7 +235,12 @@ class MoodiaryFadeInPageRoute<T> extends PageRoute<T>
     if (Platform.isAndroid || Platform.isIOS) {
       return body;
     } else {
-      return Column(children: [const WindowsBar(), Expanded(child: body)]);
+      return Column(
+        children: [
+          const WindowsBar(),
+          Expanded(child: body),
+        ],
+      );
     }
   }
 

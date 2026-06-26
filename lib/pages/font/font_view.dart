@@ -223,19 +223,18 @@ class FontPage extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
-            child:
-                size.width < 600
-                    ? SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Obx(() {
-                        return Row(spacing: 16, children: buildFontButton());
-                      }),
-                    )
-                    : Wrap(
-                      spacing: 16,
-                      runSpacing: 16,
-                      children: buildFontButton(),
-                    ),
+            child: size.width < 600
+                ? SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Obx(() {
+                      return Row(spacing: 16, children: buildFontButton());
+                    }),
+                  )
+                : Wrap(
+                    spacing: 16,
+                    runSpacing: 16,
+                    children: buildFontButton(),
+                  ),
           ),
           const Divider(endIndent: 24, indent: 24),
           AdaptiveListTile(
@@ -280,11 +279,10 @@ class FontPage extends StatelessWidget {
             backgroundColor: context.theme.colorScheme.surfaceContainerLow,
           ),
           backgroundColor: context.theme.colorScheme.surfaceContainerLow,
-          body:
-              size.width < 600
-                  ? Obx(() {
-                    return !state.isFetching.value
-                        ? Padding(
+          body: size.width < 600
+              ? Obx(() {
+                  return !state.isFetching.value
+                      ? Padding(
                           padding: EdgeInsets.only(
                             left: 16,
                             right: 16,
@@ -292,11 +290,11 @@ class FontPage extends StatelessWidget {
                           ),
                           child: buildText(),
                         )
-                        : const MoodiaryLoading();
-                  })
-                  : Obx(() {
-                    return !state.isFetching.value
-                        ? RepaintBoundary(
+                      : const MoodiaryLoading();
+                })
+              : Obx(() {
+                  return !state.isFetching.value
+                      ? RepaintBoundary(
                           child: Row(
                             children: [
                               Expanded(
@@ -312,17 +310,16 @@ class FontPage extends StatelessWidget {
                             ],
                           ),
                         )
-                        : const MoodiaryLoading();
-                  }),
+                      : const MoodiaryLoading();
+                }),
           resizeToAvoidBottomInset: false,
-          floatingActionButton:
-              size.width > 600
-                  ? FloatingActionButton.extended(
-                    onPressed: logic.saveFontScale,
-                    label: Text(context.l10n.apply),
-                    icon: const Icon(Icons.check_rounded),
-                  )
-                  : null,
+          floatingActionButton: size.width > 600
+              ? FloatingActionButton.extended(
+                  onPressed: logic.saveFontScale,
+                  label: Text(context.l10n.apply),
+                  icon: const Icon(Icons.check_rounded),
+                )
+              : null,
           bottomSheet: Obx(() {
             return Visibility(
               visible: !state.isFetching.value && size.width < 600,
@@ -351,11 +348,10 @@ class FontPage extends StatelessWidget {
                             width: 68,
                             height: 5,
                             decoration: ShapeDecoration(
-                              color:
-                                  context
-                                      .theme
-                                      .colorScheme
-                                      .surfaceContainerHighest,
+                              color: context
+                                  .theme
+                                  .colorScheme
+                                  .surfaceContainerHighest,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(2.50),
                               ),

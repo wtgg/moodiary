@@ -23,24 +23,24 @@ class WebDavComponent extends StatelessWidget {
       subtitle: Obx(() {
         return state.hasOption.value
             ? Row(
-              children: [
-                Text(
-                  '${context.l10n.backupSyncWebdavOption} ${context.l10n.backupSyncWebDAVConnectivity} ',
-                ),
-                Icon(
-                  Icons.circle,
-                  color: switch (state.connectivityStatus.value) {
-                    WebDavConnectivityStatus.connected =>
-                      WebDavOptions.connectivityColor,
-                    WebDavConnectivityStatus.unconnected =>
-                      WebDavOptions.unConnectivityColor,
-                    WebDavConnectivityStatus.connecting =>
-                      WebDavOptions.connectingColor,
-                  },
-                  size: 16,
-                ),
-              ],
-            )
+                children: [
+                  Text(
+                    '${context.l10n.backupSyncWebdavOption} ${context.l10n.backupSyncWebDAVConnectivity} ',
+                  ),
+                  Icon(
+                    Icons.circle,
+                    color: switch (state.connectivityStatus.value) {
+                      WebDavConnectivityStatus.connected =>
+                        WebDavOptions.connectivityColor,
+                      WebDavConnectivityStatus.unconnected =>
+                        WebDavOptions.unConnectivityColor,
+                      WebDavConnectivityStatus.connecting =>
+                        WebDavOptions.connectingColor,
+                    },
+                    size: 16,
+                  ),
+                ],
+              )
             : Text(context.l10n.backupSyncWebdavNoOption);
       }),
       children: [

@@ -42,16 +42,15 @@ class OptionDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return SimpleDialog(
       title: Text(title),
-      children:
-          options.entries
-              .map(
-                (entry) => _buildOption(
-                  option: entry.key,
-                  onTap: entry.value,
-                  colorScheme: context.theme.colorScheme,
-                ),
-              )
-              .toList(),
+      children: options.entries
+          .map(
+            (entry) => _buildOption(
+              option: entry.key,
+              onTap: entry.value,
+              colorScheme: context.theme.colorScheme,
+            ),
+          )
+          .toList(),
     );
   }
 }

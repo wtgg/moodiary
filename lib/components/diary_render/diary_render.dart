@@ -84,10 +84,9 @@ class _DiaryRenderState extends State<DiaryRender> {
     required Brightness brightness,
     required String data,
   }) {
-    final config =
-        brightness == Brightness.dark
-            ? MarkdownConfig.darkConfig
-            : MarkdownConfig.defaultConfig;
+    final config = brightness == Brightness.dark
+        ? MarkdownConfig.darkConfig
+        : MarkdownConfig.defaultConfig;
     return MarkdownBlock(
       data: data,
       config: config.copy(
@@ -109,28 +108,28 @@ class _DiaryRenderState extends State<DiaryRender> {
   Widget build(BuildContext context) {
     return diary.type == DiaryType.markdown.value
         ? Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: _buildMarkdownWidget(
-            brightness: colorScheme.brightness,
-            data: diary.content,
-          ),
-        )
-        : QuillEditor.basic(
-          controller: _quillController!,
-          config: QuillEditorConfig(
-            showCursor: false,
             padding: const EdgeInsets.all(8.0),
-            customStyles: ThemeUtil.getInstance(
-              context,
-              customColorScheme: colorScheme,
+            child: _buildMarkdownWidget(
+              brightness: colorScheme.brightness,
+              data: diary.content,
             ),
-            embedBuilders: [
-              ImageEmbedBuilder(isEdit: false),
-              VideoEmbedBuilder(isEdit: false),
-              AudioEmbedBuilder(isEdit: false),
-              TextIndentEmbedBuilder(isEdit: false),
-            ],
-          ),
-        );
+          )
+        : QuillEditor.basic(
+            controller: _quillController!,
+            config: QuillEditorConfig(
+              showCursor: false,
+              padding: const EdgeInsets.all(8.0),
+              customStyles: ThemeUtil.getInstance(
+                context,
+                customColorScheme: colorScheme,
+              ),
+              embedBuilders: [
+                ImageEmbedBuilder(isEdit: false),
+                VideoEmbedBuilder(isEdit: false),
+                AudioEmbedBuilder(isEdit: false),
+                TextIndentEmbedBuilder(isEdit: false),
+              ],
+            ),
+          );
   }
 }
