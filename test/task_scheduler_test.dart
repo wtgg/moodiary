@@ -39,8 +39,10 @@ void main() {
         scheduler.add(task),
       ]);
 
-      expect(concurrentCounts.reduce((a, b) => a > b ? a : b),
-          lessThanOrEqualTo(2));
+      expect(
+        concurrentCounts.reduce((a, b) => a > b ? a : b),
+        lessThanOrEqualTo(2),
+      );
     });
 
     test('tasks should execute in order', () async {
