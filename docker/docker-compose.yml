@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  moodiary-web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: moodiary-web:latest
+    container_name: moodiary-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    # 健康检查
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    # 数据卷:可选,用于 nginx 日志持久化
+    volumes:
+      - nginx-logs:/var/log/nginx
+
+volumes:
+  nginx-logs:
