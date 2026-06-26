@@ -25,6 +25,8 @@ import 'package:moodiary/persistence/pref.dart';
 import 'package:moodiary/platform/platform.dart' as platform;
 import 'package:moodiary/router/app_pages.dart';
 import 'package:moodiary/router/app_routes.dart';
+import 'package:moodiary/router/web_app_pages.dart';
+import 'package:moodiary/router/web_app_routes.dart';
 import 'package:moodiary/src/rust/frb_generated.dart';
 import 'package:moodiary/utils/log_util.dart';
 import 'package:moodiary/utils/media_util.dart';
@@ -98,6 +100,7 @@ Future<void> _platFormOption() async {
 }
 
 String _getInitialRoute() {
+  if (kIsWeb) return WebAppRoutes.home;
   if (PrefUtil.getValue<bool>('lock')!) return AppRoutes.lockPage;
   if (PrefUtil.getValue<bool>('firstStart')!) return AppRoutes.startPage;
   return AppRoutes.homePage;
@@ -166,7 +169,7 @@ class Moodiary extends StatelessWidget {
       darkTheme: theme.$2,
       locale: locale,
       themeMode: ThemeMode.values[PrefUtil.getValue<int>('themeMode')!],
-      getPages: AppPages.routes,
+      getPages: kIsWeb ? WebAppPages.routes : AppPages.routes,
       localizationsDelegates: const [
         ...AppLocalizations.localizationsDelegates,
         FlutterQuillLocalizations.delegate,
