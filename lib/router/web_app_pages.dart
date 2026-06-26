@@ -3,6 +3,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:moodiary/pages/web/editor_page.dart';
 import 'package:moodiary/pages/web/home_page.dart';
 import 'package:moodiary/router/app_routes.dart';
 import 'package:moodiary/router/web_app_routes.dart';
@@ -15,10 +16,7 @@ import 'package:moodiary/router/web_app_routes.dart';
 abstract class WebAppPages {
   static final List<GetPage> routes = [
     GetPage(name: WebAppRoutes.home, page: () => const WebHomePage()),
-    GetPage(
-      name: WebAppRoutes.editor,
-      page: () => const Scaffold(body: Center(child: Text('编辑器 (P4 待实现)'))),
-    ),
+    GetPage(name: WebAppRoutes.editor, page: () => const WebEditorPage()),
     GetPage(
       name: WebAppRoutes.detail,
       page: () => const Scaffold(body: Center(child: Text('详情页 (P4 待实现)'))),

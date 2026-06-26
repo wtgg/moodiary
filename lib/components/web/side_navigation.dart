@@ -5,9 +5,15 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:moodiary/router/web_app_routes.dart';
 
 class SideNavigation extends StatelessWidget {
   const SideNavigation({super.key});
+
+  void _openEditor(BuildContext context) {
+    Get.toNamed(WebAppRoutes.editor);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +23,12 @@ class SideNavigation extends StatelessWidget {
       child: Column(
         children: [
           const SizedBox(height: 16),
-          _NavIcon(icon: Icons.home_outlined, label: '日记', isSelected: true),
+          _NavIcon(
+            icon: Icons.home_outlined,
+            label: '日记',
+            isSelected: true,
+            onTap: () => _openEditor(context),
+          ),
           _NavIcon(icon: Icons.search, label: '搜索'),
           _NavIcon(icon: Icons.category_outlined, label: '分类'),
           const Spacer(),
@@ -34,11 +45,13 @@ class _NavIcon extends StatelessWidget {
   final IconData icon;
   final String label;
   final bool isSelected;
+  final VoidCallback? onTap;
 
   const _NavIcon({
     required this.icon,
     required this.label,
     this.isSelected = false,
+    this.onTap,
   });
 
   @override
@@ -52,7 +65,7 @@ class _NavIcon extends StatelessWidget {
         message: label,
         child: IconButton(
           icon: Icon(icon, color: color),
-          onPressed: () {},
+          onPressed: onTap ?? () {},
         ),
       ),
     );
