@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:moodiary/pages/web/editor_page.dart';
 import 'package:moodiary/pages/web/home_page.dart';
+import 'package:moodiary/pages/web/webdav_settings_page.dart';
 import 'package:moodiary/router/app_routes.dart';
 import 'package:moodiary/router/web_app_routes.dart';
 
@@ -25,11 +26,7 @@ abstract class WebAppPages {
       name: WebAppRoutes.settings,
       page: () => const Scaffold(body: Center(child: Text('设置页 (P4 待实现)'))),
     ),
-    GetPage(
-      name: WebAppRoutes.webdav,
-      page: () =>
-          const Scaffold(body: Center(child: Text('WebDAV 设置 (P4 待实现)'))),
-    ),
+    GetPage(name: WebAppRoutes.webdav, page: () => const WebDavSettingsPage()),
     // 兼容原有路由（Web 端不需要启动页/锁页）
     GetPage(name: AppRoutes.homePage, page: () => const WebHomePage()),
   ];
