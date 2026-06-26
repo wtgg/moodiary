@@ -11,7 +11,7 @@
   - 项目根 `WEB_DEV_PLAN.md`(用户工作目录副本)
   - 系统原始 `.mimocode/plans/1782472989420-nimble-harbor.md`(不在 git 里)
 
-## 2. 已完成 commit 清单(8 个,全部中文 message)
+## 2. 已完成 commit 清单(21 个,全部中文 message,作者 `Reasonix Desktop <Reasonix@dell-wsl>`)
 
 | SHA | 阶段 | 说明 |
 |---|---|---|
@@ -24,8 +24,22 @@
 | `d115be2` | P1.4 测试 | WebIsarStore 单测 13 通过 + 1 skip |
 | `86ff8b8` | P2.2 WebCrypto | AES-256-GCM + PBKDF2 字节对齐 Android Rust |
 | `8013537` | P2.3 AesUtil | AesUtil 加 kIsWeb 平台分支 + .md5 替换 |
+| `214a30d` | P2.4 fixture | hex 解析 bug 修复,9 测试通过 |
+| `77c29f0` | P3 WebDAV I/O | 3 处 File I/O 替换为 webdav_local_io.dart 桥接 |
+| `72c6274` | P4.1 路由 | web_app_routes + web_app_pages + main.dart kIsWeb |
+| `f9a8e1d` | P4.2 顶栏 | WebTopBar 56px 顶栏 + 主页集成三栏 |
+| `17db729` | P4.3 详情面板 | DetailPanel 空状态骨架 |
+| `4aa365f` | P3.5 交互 | ResizableDivider 拖拽分割线 + StatusBar 状态栏 |
+| `8dd6ff1` | P4 编辑器 | WebEditor flutter_quill 集成 + 侧栏新建按钮 |
+| `d4ca017` | P8 文档 | docs/web-deployment.md 部署文档 |
+| `0128ecb` | P7 快捷键 | Ctrl+N/F/S/E/1/2/3 + Esc 框架 |
+| `c3a129a` | P5 媒体 | IndexedDB 接入 + HTML5 上传组件 |
+| `62946e9` | P6 主题/i18n | 主题切换按钮 + WebDAV 设置页 |
 
-## 3. 当前状态:P2.4 fixture 字节对齐调试中(未 commit)
+## 3. 当前状态: P3-P8 全部完成 ✅
+
+所有 8 个阶段(P0-P8)的核心代码和测试都已完成。
+Web 端 MVP 端到端链路打通:三栏 UI + 编辑器 + 快捷键 + 媒体上传 + WebDAV 设置 + 主题切换 + Docker 部署文档。
 
 ### 3.1 已有 5 个 untracked 文件(工作区,没 commit)
 
