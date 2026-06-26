@@ -19,6 +19,11 @@ import 'package:moodiary/common/models/isar/diary.dart';
 import 'package:moodiary/common/models/isar/font.dart';
 import 'package:moodiary/common/models/isar/sync_record.dart';
 import 'package:moodiary/common/models/map.dart';
+import 'package:moodiary/platform/storage/adapters/category_adapter.dart';
+import 'package:moodiary/platform/storage/adapters/diary_adapter.dart';
+import 'package:moodiary/platform/storage/adapters/diary_map_item_adapter.dart';
+import 'package:moodiary/platform/storage/adapters/font_adapter.dart';
+import 'package:moodiary/platform/storage/adapters/sync_record_adapter.dart';
 import 'package:moodiary/platform/storage/isar_stub.dart';
 
 class WebIsarStore implements IsarStore {
@@ -37,6 +42,23 @@ class WebIsarStore implements IsarStore {
 
   @override
   Future<void> init() async {
+    // 注册 5 个 TypeAdapter (P1.2 新增). Hive 在 openBox 之前
+    // 必须先 registerAdapter,否则反序列化时找不到 typeId 对应的工厂.
+    if (!Hive.isAdapterRegistered(10)) {
+      Hive.registerAdapter(DiaryAdapter());
+    }
+    if (!Hive.isAdapterRegistered(11)) {
+      Hive.registerAdapter(CategoryAdapter());
+    }
+    if (!Hive.isAdapterRegistered(12)) {
+      Hive.registerAdapter(FontAdapter());
+    }
+    if (!Hive.isAdapterRegistered(13)) {
+      Hive.registerAdapter(SyncRecordAdapter());
+    }
+    if (!Hive.isAdapterRegistered(14)) {
+      Hive.registerAdapter(DiaryMapItemAdapter());
+    }
     _diaryBox = await Hive.openBox<Diary>(_diaryBoxName);
     _categoryBox = await Hive.openBox<Category>(_categoryBoxName);
     _fontBox = await Hive.openBox<Font>(_fontBoxName);
