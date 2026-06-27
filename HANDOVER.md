@@ -5,6 +5,19 @@
 
 ---
 
+## 0. 本文档署名
+
+- **作者**:`Reasonix Desktop <Reasonix@dell-wsl>`(Reasonix Desktop AI Agent,在 dell-wsl 主机上提交)
+- **commit**:`1d14317 docs(handover): 重写交接文档`
+- **写成日期**:2026-06-27
+- **前任 HANDOVER.md 作者**:见 git 历史 `7bced4e`,内容已过期故改名 `HANDOVER.legacy.md`
+- **本 moodiary 二开项目历史 commit 中实际出现过的 AI Agent 署名**(`git log --all --no-merges --format="%an <%ae>" | sort -u` 实测):
+  - `Reasonix Desktop <Reasonix@dell-wsl>` ← 本会话(Reasonix Desktop 在 dell-wsl 上)
+  - `Kun Agent <kun@moodiary.local>` ← 之前的 AI Agent(产品名 + 主机后缀 `.local`,与本会话的 `@dell-wsl` 风格不同)
+  - 其他人类作者:`住京华` / `CheeseXZ` / `liruohrh` / `ZhuJHua` / `github-actions[bot]`(项目原作者 + 贡献者,不是 AI Agent)
+
+---
+
 ## 1. 项目身份与工作目录
 
 - **项目**:`moodiary`(Flutter 全平台日记 App),用户二开 web 端
@@ -237,7 +250,15 @@ flutter test 2>&1 | tail -3              # 应该 36 passed + 1 skipped + 0 fail
 8. **不要引入新的 Isar 抽象 API**(MVP 只覆盖 20 个核心 API,其余抛 `UnsupportedError('P2')`)。
 9. **不要删除 P0 注释**(计划文档引用)。
 10. **不要把 `tmp_*.txt` 提交**。
-11. **commit author 必须是 `Reasonix Desktop <Reasonix@dell-wsl>`**(仓库级 git config 已配好,不要用 `-c user.name=wt` 覆盖)。
+11. **commit author 必须是 `<产品名> <邮箱@主机>` 格式,根据当前会话 AI 产品 + 主机决定,不要沿用前任**。当前实测过的格式样本(`git log --all --no-merges --format="%an <%ae>" | sort -u`):
+    - `Reasonix Desktop <Reasonix@dell-wsl>`(本会话:产品名 = Reasonix,主机 = dell-wsl)
+    - `Kun Agent <kun@moodiary.local>`(前任会话:产品名 = Kun,主机后缀 = `.local`)
+    - **接手 Agent 必须**:
+      - **不要**沿用前任作者的署名 —— 这是新 commit 不是改历史,`git commit --amend --reset-author` 也无法补救
+      - **不要**误用 `wt` / `root` / 当前 shell `$USER`(`wt@dell-wsl` 是宿主机用户,不是 AI Agent)
+      - **必须**根据自己当前运行的 AI 产品名 + 所在主机 + 操作系统,设置 `git config user.name "<产品名> <Desktop/Agent/Code>"` 和 `git config user.email "<产品名>@<主机或主机后缀>"`
+      - **格式建议**:`<产品名> Desktop` 或 `<产品名> Agent` 或 `<产品名> Code`,参考前任风格保持一致
+      - **commit 前必做**:`git log -1 --format="%an <%ae>"` 看上一 commit 格式,跟前任保持一致(都是 `<产品名> <角色> <产品名>@<主机>`)
 
 ---
 
